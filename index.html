@@ -117,6 +117,7 @@ button,input,select{font-family:Jost,Futura,"Century Gothic",sans-serif;border-c
 @media(max-width:760px){#th{top:9px;right:12px}h3.dt{font-size:18px}.mon h2{min-width:0}}
 }
 #th,:root[data-theme] #th{background:none}#th svg{width:20px;height:20px;opacity:.5;transition:opacity .15s}#th:hover svg,#th:focus-visible svg{opacity:1}
+@media(max-width:760px){:root[data-theme=night] .art h1{font-size:clamp(18px,6.2vw,27px)}:root[data-theme=deco] .art h1{font-size:clamp(19px,6.8vw,30px)}:root[data-theme=deco] .art>svg.dp{width:min(100% - 28px,340px);margin-inline:auto}}
 </style>
 <script>try{const t=localStorage.getItem('look');if(t==='night'||t==='deco')document.documentElement.dataset.theme=t}catch{}</script>
 </head><body>
