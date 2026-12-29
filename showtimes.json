@@ -1,4 +1,4 @@
-{"updated":"2026-12-29T04:32:27Z","launched":"2026-12-28","theaters":{
+{"updated":"2026-12-29T04:46:48Z","launched":"2026-12-28","theaters":{
 "eg":{"name": "Egyptian", "address": "Capitol Hill, 805 E Pine St", "url": "https://www.wflmseattle.com/coming-soon", "checked": "2026-12-28", "note": "Reopened December 4, 2026, run by WFLM."},
 "be":{"name": "Beacon", "address": "Columbia City, 4405 Rainier Ave S", "url": "https://thebeacon.film/calendar", "checked": "2026-12-28", "note": ""},
 "ce":{"name": "Central Cinema", "address": "Central District, 1411 21st Ave", "url": "https://central-cinema.com/calendar/", "checked": "2026-12-28", "note": "Dinner service at your seat."},
@@ -7,14 +7,15 @@
 "gi":{"name": "Grand Illusion", "address": "U District, 4329 University Way NE", "url": "https://grandillusioncinema.org/", "checked": "2026-12-28", "note": "Moving into the old Varsity Theatre, due to open in January."},
 "ta":{"name": "Tasveer", "address": "Columbia City, 4812 Rainier Ave S", "url": "https://filmcenter.tasveer.org/showtimes/", "checked": "2026-12-28", "note": "In the former Ark Lodge. Posts times only a few days ahead."},
 "mb":{"name": "Majestic Bay", "address": "Ballard, 2044 NW Market St", "url": "https://www.majesticbay.com/special-screenings/", "checked": "2026-12-28", "note": "Only Retro Nights and special events are listed here; it also shows new releases."},
-"el":{"name": "Pop-up spots", "address": "Bars, shops and other places", "url": "https://everout.com/seattle/film/", "checked": "2026-12-28", "note": "Occasional screenings found in local listings, so this one is never complete."}
+"co":{"name": "Clock-Out Lounge", "address": "Beacon Hill, 4864 Beacon Ave S", "url": "https://clockoutlounge.com/tm_genre/film-film/", "checked": "2026-12-28", "note": "A bar and music venue with free movie nights on some Tuesdays. 21+."},
+"qf":{"name": "Quality Flea Center", "address": "Capitol Hill, 416 15th Ave E", "url": "https://qualityfleacenter.com/calendar", "checked": "2026-12-28", "note": "A market and event hall that shows films now and then."}
 },"screenings":[
 {"date": "2026-12-29", "theater": "be", "title": "The Apartment", "times": ["16:30"], "url": "https://thebeacon.film/calendar/movie/the-apartment", "added": "2026-12-28"},
 {"date": "2026-12-29", "theater": "be", "title": "Ordet", "times": ["19:30"], "url": "https://thebeacon.film/calendar/movie/ordet", "added": "2026-12-28"},
 {"date": "2026-12-29", "theater": "ce", "title": "Southland Tales", "times": ["16:00", "19:00"], "url": "https://central-cinema.com/movie/southland-tales/", "added": "2026-12-28"},
+{"date": "2026-12-29", "theater": "co", "title": "Lost in Translation", "times": ["19:00"], "url": "https://clockoutlounge.com/tm-event/tuesdays-with-kev-lost-in-translation-free-movie-night/", "added": "2026-12-28", "note": "Free, 21+"},
 {"date": "2026-12-29", "theater": "eg", "title": "The Mummy (1999)", "times": ["19:00"], "url": "https://app.promotix.com/events/details/THE-MUMMY--1999--tickets", "added": "2026-12-28"},
-{"date": "2026-12-29", "theater": "el", "title": "Lost in Translation", "times": ["19:00"], "url": "https://www.thestranger.com/december-2026/things-to-do-in-december-film/", "added": "2026-12-28", "place": "Clock-Out Lounge", "note": "21+"},
-{"date": "2026-12-29", "theater": "el", "title": "Dune: Part One and Two", "times": ["19:00"], "url": "https://www.thestranger.com/december-2026/things-to-do-in-december-film/", "added": "2026-12-28", "place": "Quality Flea Center"},
+{"date": "2026-12-29", "theater": "qf", "title": "Dune: Part One and Two", "times": ["19:00"], "url": "https://qualityfleacenter.com/events/dune-part-one-two", "added": "2026-12-28", "note": "Both films, back to back"},
 {"date": "2026-12-29", "theater": "si", "title": "All of a Sudden", "times": ["12:15", "15:15", "18:45"], "url": "https://www.siff.net/calendar?view=list&date=2026-12-29", "added": "2026-12-28", "place": "SIFF Cinema Uptown", "new": true},
 {"date": "2026-12-29", "theater": "si", "title": "The Debut", "times": ["12:30", "15:50", "19:30"], "url": "https://www.siff.net/calendar?view=list&date=2026-12-29", "added": "2026-12-28", "place": "SIFF Cinema Uptown", "new": true},
 {"date": "2026-12-29", "theater": "si", "title": "Werwulf", "times": ["12:45", "16:35", "19:45"], "url": "https://www.siff.net/calendar?view=list&date=2026-12-29", "added": "2026-12-28", "place": "SIFF Cinema Uptown", "new": true},
@@ -83,6 +84,7 @@
 {"date": "2027-01-05", "theater": "be", "title": "Taking Off", "times": ["19:30"], "url": "https://thebeacon.film/calendar/movie/taking-off", "added": "2026-12-28"},
 {"date": "2027-01-05", "theater": "ce", "title": "In Bruges", "times": [], "url": "https://central-cinema.com/movie/in-bruges/", "added": "2026-12-28"},
 {"date": "2027-01-05", "theater": "ce", "title": "Better Off Dead...", "times": [], "url": "https://central-cinema.com/movie/better-off-dead/", "added": "2026-12-28"},
+{"date": "2027-01-05", "theater": "co", "title": "Brazil", "times": ["19:00"], "url": "https://clockoutlounge.com/tm-event/kevs-movie-night-feat-brazil-1985/", "added": "2026-12-28", "note": "Free, 21+"},
 {"date": "2027-01-05", "theater": "nw", "title": "2026 Sundance Film Festival Short Film Tour", "times": ["19:00"], "url": "https://nwfilmforum.org/films/2026-sundance-film-festival-short-film-tour/", "added": "2026-12-28"},
 {"date": "2027-01-05", "theater": "nw", "title": "The Day She Returns", "times": ["19:30"], "url": "https://nwfilmforum.org/films/the-day-she-returns/", "added": "2026-12-28"},
 {"date": "2027-01-05", "theater": "si", "title": "All of a Sudden", "times": ["15:30", "18:45"], "url": "https://www.siff.net/calendar?view=list&date=2027-01-05", "added": "2026-12-28", "place": "SIFF Cinema Uptown", "new": true},
