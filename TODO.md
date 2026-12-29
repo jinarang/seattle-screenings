@@ -30,6 +30,10 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 - [ ] **Custom web address** in place of the github.io one.
 - [ ] **Use the telephone pole poster wall.** Large posters as tilted flyers, kept as a mockup with made-up posters in `design/telephone-pole.html`. Kept for later. It could suit the One night only tab.
 
+- [ ] **Clearer title.** Some people cannot tell what the site is for. Options so far: keep "Seattle Screenings" and add a line such as "Classic, cult and indie films in Seattle theaters"; "Indie & Repertory Screenings around Seattle"; "Seattle Indie* Screenings"; "Seattle Rep* Screenings" (clashes with the Seattle Rep theater company). On hold.
+- [ ] **Consider dropping the One night only tab.** By design, most repertory screenings are special one-time occasions.
+- [ ] **Footnote wording.** Change it to "...each venue's own website. (See about tab for full list)." There is no About tab yet: the full list is in the Venues tab, so either name that tab or rename it to About.
+
 ## Decisions so far
 
 - Listings come only from venues' and organizers' own websites and the ticket pages they link to. No news sites or event guides.
