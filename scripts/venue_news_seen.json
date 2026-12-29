@@ -3,7 +3,9 @@
  "be": {},
  "ce": {},
  "si": {},
- "nw": {},
+ "nw": {
+  "NWFF Winter Break": "2026-12-29"
+ },
  "gi": {
   "We Have a New Home: The Varsity Theatre!": "2026-12-29",
   "The Grand Illusion Cinema has signed a long term lease and will reopen the historic Varsity Theatre this January!": "2026-12-29",
@@ -20,7 +22,8 @@
   "How did you decide to relocate to the Varsity?": "2026-12-29",
   "We are very excited to work with the owners of the Varsity to both find our new permanent home, and also reopen this historic neighborhood theater.": "2026-12-29",
   "We’re still finalizing details with our new home, but if we ever do need to raise our prices we are committed to keeping them as low as possible.": "2026-12-29",
-  "As we get closer to reopening the Varsity, our popup events at SIFF, Northwest Film Forum, and Central Cinema will wind down.": "2026-12-29"
+  "As we get closer to reopening the Varsity, our popup events at SIFF, Northwest Film Forum, and Central Cinema will wind down.": "2026-12-29",
+  "How will I know when you announce your new grand opening?": "2026-12-29"
  },
  "ta": {},
  "mb": {},
