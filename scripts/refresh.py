@@ -264,7 +264,7 @@ def quality_flea(old):
 
 def clockout(old):
     links, names = {}, {}
-    for u, t in re.findall(r'<a\s+title="([^"]*)"\s+href="([^"]+)"', get("https://clockoutlounge.com/tm-attraction/tuesdays-with-kev/")):
+    for u, t in re.findall(r'<a\s+title="([^"]*)"[^>]*?\shref="([^"]+)"', get("https://clockoutlounge.com/tm-attraction/tuesdays-with-kev/")):
         d = re.search(r"([A-Z][a-z]+) (\d{1,2}), (20\d\d)", u)
         if d:
             date = dt.date(int(d[3]), MONTHS[d[1].lower()[:3]], int(d[2]))
@@ -490,7 +490,7 @@ def merge(tid, rows, stored):
             e["place"] = place
         if "year" not in e and not k:
             if name not in years:
-                years[name] = x.get("year") or {"be": beacon_year, "nw": nwff_year}.get(tid, lambda u: None)(g["url"]) or (certain_year(plain(name)) if tid == "eg" else None)
+                years[name] = x.get("year") or {"be": beacon_year, "nw": nwff_year}.get(tid, lambda u: None)(g["url"]) or (certain_year(plain(name)) if tid in ("eg", "co", "qf") else None)
             if years[name]:
                 e["year"] = years[name]
         if not k and x.get("run") and len(days[name]) >= 3 and e.get("year", 0) >= TODAY.year - 1:
