@@ -1,74 +1,69 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Seattle Screenings</title>
-<meta name="claude:search" content="Showtimes for Seattle's independent and repertory movie theaters on one page, updated daily. Shows what is on tonight, one-night-only screenings coming up, and a day-by-day list. People filter by theater, search, star films and add a screening to their calendar. Yellow movie marquee header.">
+<meta name="claude:search" content="A timetable of films at Seattle's independent and repertory theaters, refreshed daily. Opens on today and tomorrow, with tabs for a month calendar, one-night-only screenings, a film finder and the venues. Each film links to its venue listing, with IMDb and Rotten Tomatoes links where known. Coral header over a schedule chart.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Work+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17130a);--ink:light-dark(#17130a,#fbf3dc);--mut:light-dark(#625b4b,#b9ad90);--line:light-dark(#17130a,#5d5238);--soft:light-dark(#ddd6c4,#3a3322);--sun:light-dark(#ffc81f,#5c4300);--red:light-dark(#c2210f,#ff9076)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1430);--ink:light-dark(#10204a,#edf2ff);--mut:light-dark(#53607f,#a5b1d3);--line:light-dark(#c9d3e8,#2b3a68);--coral:light-dark(#ff8f70,#7a2f1d);--sky:light-dark(#d9ecfa,#172654);--pill:light-dark(#10204a,#ffb39d);--pt:light-dark(#fff,#2b0f07);--hot:light-dark(#b3341a,#ffab92)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
-h2{font-size:36px}p{margin:8px 0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
-.w{max-width:1080px;margin:auto;padding:32px 16px}.mut{color:var(--mut)}
-button,input{font:500 16px "Work Sans",sans-serif;color:inherit;background:none;border:2px solid var(--line);min-height:44px;padding:0 14px;border-radius:0}
-button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;font-weight:700;line-height:1.1;margin:0}h1{font-size:clamp(32px,5vw,44px)}h2{font-size:30px}h3{font-size:21px}
+p{margin:6px 0}a{color:inherit;text-underline-offset:3px}.mut{color:var(--mut)}ul{list-style:none;margin:0;padding:0}
+.w{max-width:1140px;margin:auto;padding-inline:16px}
+button,input,select{font:500 16px Figtree,sans-serif;color:inherit;background:var(--bg);border:1px solid var(--mut);border-radius:8px;min-height:44px;padding:0 14px}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-.top{background:var(--sun)}.top h1{font-size:clamp(38px,7vw,60px)}
-.sign{margin-top:20px;background:radial-gradient(circle at 10px 10px,#fff4c4 0 4px,transparent 5px) 0 0/20px 20px #c2210f;padding:20px}
-.board{background:#fffdf4;color:#17130a;padding:18px 20px}
-.board h2{font-size:26px;color:#c2210f;margin-bottom:6px}
-.board ul{list-style:none;margin:0;padding:0}
-.board li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:2px solid #d9d2bd;padding:9px 0}
-.board b{font:800 clamp(22px,3.6vw,32px)/1.05 "Big Shoulders Display",Impact,sans-serif}
-.board span{text-align:right;font-size:15px;flex:none;max-width:46%}
+header{background:var(--coral);padding-top:26px}
+header p{max-width:60ch;margin-bottom:20px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{display:flex;align-items:center;min-height:46px;padding:0 16px;border-radius:10px 10px 0 0;text-decoration:none;font-weight:700}
+nav a:hover{text-decoration:underline}nav a[aria-current=page]{background:var(--bg)}
+@media(max-width:640px){nav a{padding:0 11px;font-size:15px}}
 </style>
-<header class="top"><div class="w">
-<h1>Seattle Screenings</h1>
-<p>What is on at the city’s independent and repertory theaters, gathered from their own websites every morning.</p>
-<div class="sign"><div class="board"><h2 id="bt">Loading showtimes</h2><ul id="board"></ul></div></div>
-<p id="upd" style="font-size:15px;margin-top:14px"></p>
-</div></header>
+<header><div class="w"><h1>Seattle Screenings</h1>
+<p>Repertory and independent films around the city, read from each venue’s own website.</p>
+<nav aria-label="Sections"><a href="#today">Today and tomorrow</a><a href="#calendar">Calendar</a><a href="#one-night">One night only</a><a href="#films">Find a film</a><a href="#venues">Venues</a></nav></div></header>
 
 <style>
-.once{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 28px;margin-top:14px}
-.once a{display:block;text-decoration:none;border-top:2px solid var(--line);padding:12px 0 16px}
-.once a:hover b{text-decoration:underline}.once b{display:block;font-weight:700;line-height:1.25}
-.once i{font-style:normal;font-weight:700;color:var(--red);font-size:15px}.once span{color:var(--mut);font-size:15px}
+main{padding-block:28px 40px;min-height:70vh}
+.day{margin-bottom:40px}.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:8px}
+.hrs{position:relative;height:26px;margin-left:calc(46% + 12px);font-size:14px;color:var(--mut)}.hrs span{position:absolute}
+.row{position:relative;display:grid;grid-template-columns:46% minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.row:hover{background:var(--sky)}
+.f{display:flex;gap:14px;align-items:flex-start}
+.f img,.f i{flex:none;width:58px;height:87px;border-radius:4px;object-fit:cover;background:var(--sky)}
+.f i{display:grid;place-items:center;font:700 26px Gabarito,sans-serif;color:var(--mut)}
+.go{font-weight:700;font-size:18px;line-height:1.25;text-decoration:none}.go::after{content:"";position:absolute;inset:0}.row:hover .go{text-decoration:underline}
+.f p{margin:2px 0;font-size:15px}.one{color:var(--hot);font-weight:700}
+.ex{display:flex;flex-wrap:wrap;gap:0 16px}.ex a{position:relative;z-index:1;font-size:14px;padding:4px 0}
+.ax{position:relative;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/7.5))}
+.pill{position:absolute;top:50%;translate:0 -50%;background:var(--pill);color:var(--pt);border-radius:99px;padding:4px 11px;font-weight:700;font-size:15px;white-space:nowrap}
+.pill.gone{background:none;color:var(--mut);text-decoration:line-through}.none{align-self:center;color:var(--mut);font-size:15px;background:var(--bg);width:fit-content;padding-right:8px}
+.row:hover .none{background:var(--sky)}
+details{border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+@media(max-width:760px){.hrs{display:none}.row{grid-template-columns:minmax(0,1fr);gap:8px}.ax{background:none;display:flex;flex-wrap:wrap;gap:6px}.pill{position:static;translate:none}}
+.mon{display:flex;align-items:center;gap:10px;margin-bottom:14px}.mon h2{min-width:8.2em}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:32px}
+.cal>span{font-size:14px;color:var(--mut);padding:0 6px}
+.cal button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;min-height:122px;padding:8px;text-align:left;border:0;background:var(--sky);font-size:13px;line-height:1.25}
+.cal button b{font:700 18px Gabarito,sans-serif}.cal button:hover b{text-decoration:underline}.cal button[aria-pressed=true]{background:var(--coral)}
+.cal button:disabled{min-height:44px;background:none;color:var(--mut);cursor:default}.cal small{font-size:13px;color:var(--mut)}.cal [aria-pressed=true] small{color:inherit}.cal em{font-style:normal;display:none}
+@media(max-width:760px){.cal button{min-height:58px;padding:6px;align-items:center}.cal .tt,.cal small{display:none}.cal em{display:block;font-weight:700}}
+.dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding:14px 0}.dl h3 small{display:block;font:400 15px Figtree,sans-serif;color:var(--mut)}
+.dl .row:first-child{border-top:0;padding-top:0}.dl .row{grid-template-columns:minmax(0,1fr) auto}.dl .ax{background:none;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}.dl .pill{position:static;translate:none}
+@media(max-width:760px){.dl{grid-template-columns:minmax(0,1fr);gap:8px}.dl .row{grid-template-columns:minmax(0,1fr)}.dl .ax{justify-content:flex-start}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 20px}.tools input{flex:1 1 260px;max-width:420px}
+.v{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:4px 24px;border-top:1px solid var(--line);padding:16px 0}.v p{margin:2px 0;font-size:15px}
+@media(max-width:760px){.v{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--sky);padding-block:20px 32px;font-size:15px}
 </style>
-<main>
-<section class="w" id="s1"><h2>One night only</h2><p class="mut">Repertory films and events with a single date, over the next two weeks.</p><div class="once" id="once"></div></section>
-<section class="w" id="s2" hidden><h2>Just added</h2><p class="mut">Repertory films and events that turned up in the last three days.</p><div class="once" id="fresh"></div></section>
-
-<style>
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.tools input{flex:1 1 100%;max-width:420px}
-.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;border-top:3px solid var(--line);padding:16px 0 20px}
-.day h3{font-size:28px}.day h3 small{display:block;font:500 15px "Work Sans",sans-serif;color:var(--mut)}
-.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--soft)}
-.r:first-of-type{padding-top:0}.r b{font-size:18px;line-height:1.25}.r em{font-style:normal;font-weight:700;font-size:14px;color:var(--red);white-space:nowrap}
-.r p{margin:2px 0 0;font-size:15px}.act{display:flex;gap:4px;align-items:start}
-.act a,.act button{border:0;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center}
-.act svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.act [aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
-details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:640px){.day{grid-template-columns:minmax(0,1fr);gap:12px}.day h3 small{display:inline;margin-left:8px}}
-</style>
-<section class="w"><h2>Day by day</h2>
-<div class="tools"><input id="q" type="search" placeholder="Search films" aria-label="Search films"></div>
-<div class="tools" id="chips" role="group" aria-label="Filter by theater"></div>
-<p class="mut" id="n" aria-live="polite"></p>
-<div id="days"></div><button id="more" hidden>Show later dates</button></section>
-
-<style>
-.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 40px;margin-top:14px}
-.th>div{border-top:2px solid var(--line);padding:14px 0 18px}.th h3{font-size:24px}.th p{margin:4px 0;font-size:15px}.late{color:var(--red);font-weight:700}
-</style>
-<section class="w" style="padding-bottom:64px"><h2>The theaters</h2><p class="mut">If a date here is more than a day or two old, that theater’s site could not be read since, so check it directly.</p><div class="th" id="th"></div></section>
-</main>
+<main class="w" id="m"><p>Loading showtimes…</p></main>
+<footer><div class="w"><p id="upd"></p><p id="cr" class="mut"></p></div></footer>
 
 <script>
 {
@@ -78,52 +73,58 @@ const safe=u=>/^https:\/\//.test(u||'')?esc(u):'#';
 const P=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
 const today=`${P.year}-${P.month}-${P.day}`,clock=`${P.hour}:${P.minute}`;
 const D=s=>new Date(s+'T12:00:00Z'),plus=(s,n)=>new Date(+D(s)+n*864e5).toISOString().slice(0,10);
-const f=(s,o)=>D(s).toLocaleDateString('en-US',{timeZone:'UTC',...o});
-const long=s=>f(s,{weekday:'short',month:'short',day:'numeric'});
+const f=(s,o)=>D(s).toLocaleDateString('en-US',{timeZone:'UTC',...o}),tom=plus(today,1);
 const t12=t=>{if(t==='24:00')return'midnight';const[h,m]=t.split(':').map(Number);return`${h%12||12}${m?':'+String(m).padStart(2,'0'):''} ${h<12?'am':'pm'}`};
-const times=e=>e.times.length?e.times.map(t12).join(', '):e.opens?'opens, times on theater site':'time on theater site';
-let J,S=[],th='all',mine=new Set,span=14;
-try{mine=new Set(JSON.parse(localStorage.getItem('saved')||'[]'))}catch{}
-const key=e=>e.title.toLowerCase(),place=e=>e.place||J.theaters[e.theater]?.name||'';
-const once=e=>!e.new&&!e.opens&&e.dates===1;
-const cal=e=>{const t=e.times.find(x=>e.date>today||x>clock)||e.times[0],c=n=>new Date(n).toISOString().replace(/[-:]|\.\d+/g,'').slice(0,15);
- let d;if(t){const[h,m]=t.split(':');const s=Date.UTC(...e.date.split('-').map((v,i)=>i===1?v-1:+v),+h,+m);d=c(s)+'/'+c(s+72e5)}else d=e.date.replace(/-/g,'')+'/'+plus(e.date,1).replace(/-/g,'');
- return'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/Los_Angeles&text='+encodeURIComponent(e.title)+'&dates='+d+'&location='+encodeURIComponent(place(e)+', Seattle')+'&details='+encodeURIComponent('Showtimes: '+times(e)+'\n'+(e.url||''))};
-const row=e=>`<div class="r"><div><b><a href="${safe(e.url)}">${esc(e.title)}</a></b> ${once(e)?'<em>One night only</em>':''}<p>${esc(place(e))}, ${times(e)}${e.note?`. <span class="mut">${esc(e.note)}</span>`:''}</p></div>
-<div class="act"><button data-s="${esc(key(e))}" aria-pressed="${mine.has(key(e))}" aria-label="Star ${esc(e.title)}" title="Star"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.700l6.200-.900z"/></svg></button><a href="${esc(cal(e))}" aria-label="Add ${esc(e.title)} to Google Calendar" title="Add to Google Calendar"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M12 12.500v5M9.500 15h5"/></svg></a></div></div>`;
-const card=e=>`<a href="${safe(e.url)}"><i>${e.date===today?'Tonight':long(e.date)}, ${times(e)}</i><b>${esc(e.title)}</b><span>${esc(place(e))}</span></a>`;
-const days=()=>{
- const q=$('q').value.trim().toLowerCase(),L=S.filter(e=>(th==='all'||th==='mine'&&mine.has(key(e))||e.theater===th||(e.also||[]).includes(th))&&e.title.toLowerCase().includes(q));
- const cut=q||th!=='all'?'9999':plus(today,span),V=L.filter(e=>e.date<cut);
- $('days').innerHTML=[...new Set(V.map(e=>e.date))].map(d=>{const x=V.filter(e=>e.date===d),a=x.filter(e=>!e.new),b=x.filter(e=>e.new);
-  return`<div class="day"><h3>${d===today?'Today':d===plus(today,1)?'Tomorrow':f(d,{weekday:'long'})}<small>${f(d,{month:'long',day:'numeric'})}</small></h3><div>${a.map(row).join('')||'<p class="mut">No repertory listings.</p>'}${b.length?`<details ${q||th!=='all'?'open':''}><summary>New releases (${b.length})</summary>${b.map(row).join('')}</details>`:''}</div></div>`}).join('');
- $('n').textContent=V.length?'':th==='mine'?'Star a film and it will be kept here, on this device.':'Nothing listed for that yet.';
- $('more').hidden=L.length===V.length;
+const gone=(e,t)=>e.date===today&&t<=clock;
+let J,S=[],F={},pick=today,month=today.slice(0,7),q='',venue='';
+const place=e=>e.place||J.theaters[e.theater]?.name||'',one=e=>!e.new&&!e.opens&&e.dates===1;
+const cal=e=>{const t=e.times.find(x=>!gone(e,x))||e.times[0],c=n=>new Date(n).toISOString().replace(/[-:]|\.\d+/g,'').slice(0,15);let d;
+ if(t){const[h,m]=t.split(':'),[y,mo,da]=e.date.split('-'),s=Date.UTC(+y,mo-1,+da,+h,+m);d=c(s)+'/'+c(s+72e5)}else d=e.date.replace(/-/g,'')+'/'+plus(e.date,1).replace(/-/g,'');
+ return'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/Los_Angeles&text='+encodeURIComponent(e.title)+'&dates='+d+'&location='+encodeURIComponent(place(e)+', Seattle')+'&details='+encodeURIComponent(e.url||'')};
+const X0=11,X1=26;
+const row=(e,pic)=>{const x=F[e.title]||{},hasPics=pic&&J.pics;
+ return`<li class="row"><div class="f">${hasPics?(x.poster?`<img src="${safe(x.poster)}" alt="" loading="lazy" data-l="${esc(e.title[0])}">`:`<i aria-hidden="true">${esc(e.title.replace(/^(The|A) /,'')[0])}</i>`):''}<div>
+<a class="go" href="${safe(e.url)}">${esc(e.title)}</a>${(x.year||e.year)&&!e.title.includes(x.year||e.year)?` <span class="mut">${esc(x.year||e.year)}</span>`:''}
+<p>${esc(place(e))}${one(e)?' <span class="one">One night only</span>':''}${e.note?` <span class="mut">${esc(e.note)}</span>`:''}</p>
+<p class="ex">${x.imdb?`<a href="https://www.imdb.com/title/${esc(x.imdb)}/">IMDb</a>`:''}${x.rt?`<a href="https://www.rottentomatoes.com/${esc(x.rt)}">Rotten Tomatoes</a>`:''}<a href="${esc(cal(e))}" aria-label="Add ${esc(e.title)} to Google Calendar">Add to calendar</a></p></div></div>
+<div class="ax">${e.times.map(t=>{const[h,m]=t.split(':');return`<span class="pill ${gone(e,t)?'gone':''}" style="left:${Math.max(0,(+h+m/60-X0)/(X1-X0)*100)}%">${t12(t)}</span>`}).join('')||`<span class="none">${e.opens?'Opens, see':'See'} venue for times</span>`}</div></li>`};
+const table=(d,pic)=>{const L=S.filter(e=>e.date===d),a=L.filter(e=>!e.new),b=L.filter(e=>e.new);
+ return`<section class="day"><div class="head"><h2>${d===today?'Today':d===tom?'Tomorrow':f(d,{weekday:'long'})}</h2><span class="mut">${f(d,{weekday:d===today||d===tom?'long':undefined,month:'long',day:'numeric'})}</span></div>
+${a.length?`<div class="hrs" aria-hidden="true">${[11,13,15,17,19,21,23].map(h=>`<span style="left:${(h-X0)/(X1-X0)*100}%">${h%12||12} ${h<12?'am':'pm'}</span>`).join('')}</div><ul>${a.map(e=>row(e,pic)).join('')}</ul>`:`<p class="mut">${d===today?'No more repertory films or events today.':'No repertory films or events listed.'}</p>`}
+${b.length?`<details><summary>New releases (${b.length})</summary><ul>${b.map(e=>row(e,pic)).join('')}</ul></details>`:''}</section>`};
+const list=L=>[...new Set(L.map(e=>e.date))].map(d=>`<div class="dl"><h3>${d===today?'Today':d===tom?'Tomorrow':f(d,{weekday:'long'})}<small>${f(d,{month:'long',day:'numeric'})}</small></h3><ul>${L.filter(e=>e.date===d).map(e=>row(e)).join('')}</ul></div>`).join('');
+const found=()=>{const L=S.filter(e=>(!venue||e.theater===venue||(e.also||[]).includes(venue))&&e.title.toLowerCase().includes(q.trim().toLowerCase()));$('res').innerHTML=q.trim()||venue?list(L)||'<p>Nothing coming up matches that.</p>':'<p class="mut">Type a title or choose a venue to see every date.</p>'};
+const V={
+ today:()=>table(today,1)+table(tom,1),
+ calendar:()=>{const[y,m]=month.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),lead=new Date(Date.UTC(y,m-1,1)).getUTCDay(),last=S.at(-1)?.date.slice(0,7)||month;let c='';
+  for(let i=1;i<=n;i++){const d=`${month}-${String(i).padStart(2,'0')}`,x=S.filter(e=>e.date===d&&!e.new);
+   c+=`<button data-d="${d}" ${d<today?'disabled':''} aria-pressed="${d===pick}" aria-label="${f(d,{month:'long',day:'numeric'})}, ${x.length} listings"><b>${i}</b>${x.slice(0,4).map(e=>`<span class="tt">${esc(e.title)}</span>`).join('')}${x.length>4?`<small>and ${x.length-4} more</small>`:''}${x.length?`<em>${x.length}</em>`:''}</button>`}
+  return`<div class="mon"><button data-m="-1" aria-label="Earlier month" ${month<=today.slice(0,7)?'disabled':''}>←</button><h2>${f(month+'-01',{month:'long',year:'numeric'})}</h2><button data-m="1" aria-label="Later month" ${month>=last?'disabled':''}>→</button></div>
+<div class="cal">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w=>`<span>${w}</span>`).join('')}${'<span></span>'.repeat(lead)}${c}</div><div id="pick">${table(pick)}</div>`},
+ 'one-night':()=>{const N=S.filter(e=>one(e)&&e.date<plus(today,14));return`<h2>One night only</h2><p class="mut" style="margin-bottom:16px">Repertory films and events with a single date, over the next two weeks.</p>${list(N)}`},
+ films:()=>`<h2>Find a film</h2><div class="tools"><input id="q" type="search" placeholder="Film title" aria-label="Film title" value="${esc(q)}"><select id="ven" aria-label="Venue"><option value="">Any venue</option>${Object.entries(J.theaters).map(([k,t])=>`<option value="${esc(k)}" ${k===venue?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div><div id="res"></div>`,
+ venues:()=>`<h2 style="margin-bottom:16px">Venues</h2>${Object.entries(J.theaters).map(([k,t])=>`<div class="v"><div><h3>${esc(t.name)}</h3><p class="mut">${esc(t.address)}</p></div><div>${t.note?`<p>${esc(t.note)}</p>`:''}<p><a href="${safe(t.url)}">Venue website</a> <span class="${t.checked<plus(today,-1)?'one':'mut'}">Last read ${f(t.checked,{month:'short',day:'numeric'})}</span></p></div><button data-v="${esc(k)}">See its films</button></div>`).join('')}<p class="mut">If “last read” is more than a day or so old, that site could not be read since, so check it directly.</p>`
 };
-const chips=()=>$('chips').innerHTML=[['all','All theaters'],['mine','Starred'],...Object.entries(J.theaters).map(([k,v])=>[k,v.name])].map(([k,v])=>`<button id="c-${esc(k)}" data-k="${esc(k)}" aria-pressed="${th===k}">${esc(v)}</button>`).join('');
-const start=j=>{
- J=j;const n={};
- for(const e of j.screenings)(n[e.theater+key(e)]??=new Set).add(e.date);
- S=j.screenings.map(e=>({...e,times:e.times||[],dates:n[e.theater+key(e)].size})).filter(e=>e.date>today||e.date===today&&(!e.times.length||e.times.some(t=>t>clock))).sort((a,b)=>a.date.localeCompare(b.date)||(a.times[0]||'99').localeCompare(b.times[0]||'99'));
- let bd=today,B=S.filter(e=>e.date===bd&&!e.new);
- if(!B.length){bd=S.find(e=>!e.new)?.date;B=S.filter(e=>e.date===bd&&!e.new)}
- $('bt').textContent=!bd?'Nothing listed yet':bd===today?'Still to come today':bd===plus(today,1)?'Tomorrow, '+long(bd):long(bd);
- $('board').innerHTML=B.slice(0,8).map(e=>`<li><b>${esc(e.title)}</b><span>${esc(place(e))}<br>${times(e)}</span></li>`).join('');
- const u=new Date(j.updated),h=(Date.now()-u)/36e5;
- $('upd').textContent=`Listings updated ${u.toLocaleString('en-US',{timeZone:'America/Los_Angeles',weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}.${h>40?' That is later than usual, so check with the theater before you go.':''}`;
- const O=S.filter(e=>once(e)&&e.date<plus(today,14));$('once').innerHTML=O.map(card).join('');$('s1').hidden=!O.length;
- const seen=new Set,N=S.filter(e=>{if(e.new||e.added<=j.launched||e.added<plus(today,-3)||seen.has(key(e)))return false;seen.add(key(e));return true});
- $('fresh').innerHTML=N.map(card).join('');$('s2').hidden=!N.length;
- $('th').innerHTML=Object.values(j.theaters).map(t=>`<div><h3>${esc(t.name)}</h3><p class="mut">${esc(t.address)}</p>${t.note?`<p>${esc(t.note)}</p>`:''}<p><a href="${safe(t.url)}">Theater calendar</a>, <span class="${t.checked<plus(today,-1)?'late':'mut'}">last read ${long(t.checked)}</span></p></div>`).join('');
- chips();days();
-};
-$('q').addEventListener('input',days);
-$('more').addEventListener('click',()=>{span+=21;days()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;th=b.dataset.k;chips();days();$('c-'+th).focus()});
-$('days').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;mine.has(k)?mine.delete(k):mine.add(k);
- try{localStorage.setItem('saved',JSON.stringify([...mine]))}catch{}
- document.querySelectorAll('[data-s]').forEach(x=>x.dataset.s===k&&x.setAttribute('aria-pressed',mine.has(k)))});
-fetch('showtimes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(e=>{console.error(e);$('bt').textContent='Showtimes did not load. Try reloading the page.'});
+const show=()=>{const h=location.hash.slice(1),k=V[h]?h:'today';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('m').innerHTML=V[k]();if(k==='films')found()};
+addEventListener('hashchange',()=>{if(J){show();scrollTo(0,0)}});
+$('m').addEventListener('error',e=>{if(e.target.tagName==='IMG'){const i=document.createElement('i');i.textContent=e.target.dataset.l;e.target.replaceWith(i)}},true);
+$('m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{d,m,v}=b.dataset;
+ if(d){pick=d;document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===d));$('pick').innerHTML=table(d);$('pick').scrollIntoView({block:'nearest',behavior:'smooth'})}
+ if(m){const t=new Date(month+'-15T12:00:00Z');t.setUTCMonth(t.getUTCMonth()+ +m);month=t.toISOString().slice(0,7);const a=S.find(e=>e.date.startsWith(month)&&!e.new);pick=a?.date||month+'-01';show()}
+ if(v){venue=v;q='';location.hash='films'}});
+$('m').addEventListener('input',e=>{if(e.target.id==='q')q=e.target.value;else if(e.target.id==='ven')venue=e.target.value;else return;found()});
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()});
+// open the calendar on the next day that has something
+Promise.all([get('showtimes.json'),get('films.json').catch(()=>({}))]).then(([j,x])=>{
+ J=j;F=x;J.pics=Object.values(x).some(v=>v.poster);const n={},key=e=>e.theater+e.title.toLowerCase();
+ for(const e of j.screenings)(n[key(e)]??=new Set).add(e.date);
+ S=j.screenings.map(e=>({...e,times:e.times||[],dates:n[key(e)].size})).filter(e=>e.date>today||e.date===today&&(!e.times.length||e.times.some(t=>t>clock))).sort((a,b)=>a.date.localeCompare(b.date)||(a.times[0]||'99').localeCompare(b.times[0]||'99'));
+ pick=S.find(e=>!e.new)?.date||today;month=pick.slice(0,7);
+ const u=new Date(j.updated);
+ $('upd').textContent=`Listings updated ${u.toLocaleString('en-US',{timeZone:'America/Los_Angeles',weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}. ${Date.now()-u>144e6?'That is later than usual, so check':'Showtimes can change, so check'} with the venue before you go.`;
+ $('cr').textContent=(Object.keys(x).length?'Film details from Wikidata. ':'')+(J.pics?'Posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.':'');
+ show();
+}).catch(e=>{console.error(e);$('m').innerHTML='<p>Showtimes did not load. Try reloading the page.</p>'});
 }
 </script>
 </body></html>

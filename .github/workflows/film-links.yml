@@ -1,0 +1,41 @@
+name: Film links and posters
+
+# Runs whenever the listings change, and writes films.json.
+on:
+  push:
+    branches: [main]
+    paths: [showtimes.json, scripts/film_links.py, .github/workflows/film-links.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: film-links
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Look up films
+        run: python3 scripts/film_links.py
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+      - name: Save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add films.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update film links"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made by a workflow does not rebuild GitHub Pages by itself, so ask for it.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "GitHub Pages is not on yet"

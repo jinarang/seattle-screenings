@@ -4,6 +4,7 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 
 ## Setup
 
+- [ ] Add a free TMDB key so posters appear (Settings > Secrets and variables > Actions > New repository secret, named `TMDB_KEY`).
 - [ ] Turn on GitHub Pages (Settings > Pages > Deploy from a branch > `main`, `/ (root)`) and check that the live site loads.
 - [ ] Confirm that the first overnight refresh worked: a commit called "Update listings 2026-12-29", and that date on the site.
 
@@ -11,6 +12,8 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 
 - [ ] **Check links before saving.** A script with a list of approved websites that fails if a listing links anywhere else. Prompted by *Lost in Translation* linking to a news article instead of the venue.
 - [ ] **Check links on the page.** `index.html` compares each link with the same list, and falls back to the venue's own calendar if the link is not approved.
+
+- [ ] **Film matching.** Links and posters are looked up by title and year. Listings without a year get none; check now and then for wrong or missing matches in `films.json`.
 
 ## Listings gaps
 
@@ -29,3 +32,5 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 - Listings come only from venues' and organizers' own websites and the ticket pages they link to. No news sites or event guides.
 - A film's link goes to the venue's page for that film, then its ticket page, then the venue's calendar.
 - The daily refresh changes only `showtimes.json`. Do not edit that file by hand, because the next run overwrites it.
+- The design is our own: a timetable by start time, with tabs. It should not borrow the look of pdxmovietimes.com, which inspired the idea of one page for a whole city's screenings.
+- `films.json` is written by `scripts/film_links.py`, which GitHub runs whenever the listings change.
