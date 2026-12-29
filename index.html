@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bowlby+One&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#cfd4dc,#161a3d);--ink:light-dark(#16205a,#f4f1ff);--mut:light-dark(#4a5480,#bcc3e8);--card:light-dark(#ffffff,#252c62);--hover:light-dark(#fff7cf,#303980);--star:light-dark(#d4145a,#ff9ab8);--paper:light-dark(#ffffff,#eceaf6);--staple:light-dark(#737b88,#8b93b8);--lab:light-dark(#ff8db3,#ff8db3);--ink2:light-dark(#16205a,#0b0e2c);--title:light-dark(#16205a,#fff0c9);--s1:light-dark(#ffc2a1,#1a1f5c);--s2:light-dark(#ffae8a,#2b2a73);--s3:light-dark(#ff9a76,#46378a);--mtn:light-dark(#c65a6e,#6b3a7d);--snow:light-dark(#fff0c9,#cfc6f0);--sea:light-dark(#39408f,#20286b);--glint:light-dark(#ffc2a1,#fff0c9);--boat:light-dark(#ffffff,#d9dcf2);--bar:light-dark(#16205a,#090d2c);--ndl:light-dark(#16205a,#f3f0ff);--sun:light-dark(#fff0c9,transparent);--night:light-dark(transparent,#fff0c9);--navy:#16205a;--yel:#ffe45c}
+:root{color-scheme:light dark;--bg:light-dark(#cfd4dc,#161a3d);--ink:light-dark(#16205a,#f4f1ff);--mut:light-dark(#4a5480,#bcc3e8);--card:light-dark(#ffffff,#252c62);--hover:light-dark(#fff7cf,#303980);--star:light-dark(#d4145a,#ff9ab8);--paper:light-dark(#ffffff,#eceaf6);--staple:light-dark(#737b88,#8b93b8);--ink2:light-dark(#16205a,#0b0e2c);--title:light-dark(#16205a,#fff0c9);--s1:light-dark(#ffc2a1,#1a1f5c);--s2:light-dark(#ffae8a,#2b2a73);--s3:light-dark(#ff9a76,#46378a);--mtn:light-dark(#c65a6e,#6b3a7d);--snow:light-dark(#fff0c9,#cfc6f0);--sea:light-dark(#39408f,#20286b);--glint:light-dark(#ffc2a1,#fff0c9);--boat:light-dark(#ffffff,#d9dcf2);--bar:light-dark(#16205a,#090d2c);--ndl:light-dark(#16205a,#f3f0ff);--sun:light-dark(#fff0c9,transparent);--night:light-dark(transparent,#fff0c9);--navy:#16205a;--yel:#ffe45c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -26,19 +26,17 @@ button,input,select{font:500 15px Archivo,sans-serif;color:inherit;background:va
 .art p{position:relative;margin:8px 0 0;max-width:258px;font-weight:600;font-size:14px;line-height:1.3}
 #th{position:absolute;top:10px;right:10px;width:40px;height:40px;min-height:0;padding:0;border:0;display:grid;place-items:center;background:var(--ink2)}
 #th path{stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:var(--c);stroke:var(--c)}
-/* the paper tilts, the words on it stay straight so they stay sharp */
+/* the only tilted thing on the page is the paper under the active tab; its words stay straight */
 nav{display:flex;flex-wrap:wrap;align-items:flex-start}
 nav a{position:relative;isolation:isolate;flex:1 1 auto;white-space:nowrap;background:var(--paper);color:var(--navy);border-left:2px dashed #a3a9b5;padding:11px 14px;text-align:center;font-weight:600;font-size:16px;text-decoration:underline 1px;text-underline-offset:4px}
 nav a:first-child{border-left-color:transparent}
 nav a:hover{background:var(--yel)}
 nav a[aria-current=page]{background:none;border-color:transparent;text-decoration:none;font-weight:700;z-index:1}
-nav a[aria-current=page]::before,.lab::before{content:"";position:absolute;inset:0;z-index:-1}
-nav a[aria-current=page]::before{inset:2px 0 -6px -2px;background:var(--yel);rotate:1.2deg}
+nav a[aria-current=page]::before{content:"";position:absolute;z-index:-1;inset:2px 0 -6px -2px;background:var(--yel);rotate:1.2deg}
 
-main{padding-block:30px 32px;min-height:70vh}
-.day{margin-bottom:32px}.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin-bottom:12px}
-.lab{position:relative;isolation:isolate;width:fit-content;color:var(--navy);padding:8px 16px}.lab::before{background:var(--lab);rotate:-.8deg}
-h3.lab{font-size:16px;padding:6px 14px;margin:24px 0 10px}
+main{padding-block:24px 32px;min-height:70vh}
+.day{margin-bottom:28px}.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin-bottom:8px}
+h3.dt{margin:22px 0 8px}
 .key{display:flex;align-items:center;gap:8px;margin:0;font-size:14px}
 .rows{display:grid;gap:1px}
 .row{position:relative;display:grid;grid-template-columns:40px minmax(0,1.6fr) minmax(0,1fr) 72px 164px 16px;gap:0 16px;align-items:center;background:var(--card);padding:0 14px 0 0;min-height:60px}
@@ -70,12 +68,13 @@ details{margin-top:8px}summary{width:fit-content;min-height:40px;display:flex;al
 .v{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;align-items:center;gap:4px 24px;background:var(--card);padding:10px 14px}.v p{margin:2px 0;font-size:14px}.old{color:var(--star);font-weight:600}
 footer{border-top:1px solid var(--staple);padding-block:14px 28px;font-size:14px}
 @media(max-width:960px){
-.art{min-height:320px}.art>svg{inset:auto 0 0;height:200px}.art p{max-width:340px}
+.art{min-height:200px;padding:18px 20px 0}.art h1{font-size:36px}.art p{display:none}
 }
 @media(max-width:760px){
-.w{padding-inline:14px}.pos{padding:8px 8px 0;margin-top:14px}.art{padding:18px 16px 0;min-height:300px}.art>svg{height:180px}nav a{font-size:15px;padding:11px 9px}
+.w{padding-inline:14px}.pos{padding:6px 6px 0;margin-top:10px}.pos .st{display:none}.art{padding:14px 12px 0;min-height:116px}.art>svg{inset:auto 0 0;height:84px}.art h1{font-size:clamp(18px,6.2vw,34px);max-width:none;white-space:nowrap}.mo{transform:translateY(74px)}#th{top:4px;right:4px;background:none}#th path:first-child{--c:light-dark(#16205a,transparent)!important}
+nav{flex-wrap:nowrap}nav a{font-size:14px;padding:11px 4px}nav span{display:none}main{padding-top:18px}
 .row,.row.np{grid-template-columns:44px minmax(0,1fr) auto;gap:0 12px;padding:10px 12px 8px;align-items:start}.row.np{grid-template-columns:minmax(0,1fr) auto}
-.pin{grid-row:1/4}.pin img,.pin i{width:44px;height:66px}.t{grid-column:2/4;padding:0}.ven{grid-column:2/4}.tm{grid-column:2;grid-row:3;justify-content:flex-start;padding:6px 0 0}.ex{grid-column:3;grid-row:3;font-size:15px}h2.lab{font-size:18px;padding-inline:12px}.np .t,.np .ven{grid-column:1/3}.np .tm{grid-column:1}.np .ex{grid-column:2}.tm em{text-align:left}.ch{display:none}
+.pin{grid-row:1/4}.pin img,.pin i{width:44px;height:66px}.t{grid-column:2/4;padding:0}.ven{grid-column:2/4}.tm{grid-column:2;grid-row:3;justify-content:flex-start;padding:6px 0 0}.ex{grid-column:3;grid-row:3;font-size:15px}h2{font-size:18px}.np .t,.np .ven{grid-column:1/3}.np .tm{grid-column:1}.np .ex{grid-column:2}.tm em{text-align:left}.ch{display:none}
 .cal button{min-height:50px;padding:6px 2px;align-items:center}.cal .tt,.cal small{display:none}.cal em{display:block;font-weight:600}.cal>span{font-size:13px;padding:0;text-align:center}
 .v{grid-template-columns:minmax(0,1fr)}.v button{justify-self:start}.mon h2{flex:1;min-width:0}
 }
@@ -87,7 +86,7 @@ footer{border-top:1px solid var(--staple);padding-block:14px 28px;font-size:14px
 <header class="w"><div class="pos"><div class="art"><svg aria-hidden="true" viewBox="0 0 1280 330" preserveAspectRatio="xMaxYMax slice">
 <path d="M0 0h1280v330H0z" fill="var(--s3)"/><path d="M0 0h1280v84H0z" fill="var(--s1)"/><path d="M0 84q320-34 640 0t640 0v80H0z" fill="var(--s2)"/>
 <g fill="var(--night)"><circle cx="560" cy="66" r="2.500"/><circle cx="640" cy="104" r="2"/><circle cx="700" cy="60" r="2"/><circle cx="850" cy="96" r="2.500"/><circle cx="892" cy="58" r="2"/><circle cx="1010" cy="84" r="2"/><circle cx="1070" cy="128" r="2.500"/><circle cx="1230" cy="150" r="2"/><circle cx="520" cy="130" r="2"/></g>
-<circle cx="770" cy="206" r="62" fill="var(--sun)"/><circle cx="770" cy="110" r="62" fill="var(--night)"/>
+<circle cx="770" cy="206" r="62" fill="var(--sun)"/><circle class="mo" cx="770" cy="110" r="62" fill="var(--night)"/>
 <path d="M430 236l70-62 34 24 62-84 48 60 34-26 74 74 60-40 44 36 70-92 66 78 48-34 76 66 40-26 124 70v90H430z" fill="var(--mtn)"/>
 <path d="M596 114L572 146L585 141L595 150L606 140L621 145zM926 126L900 160L914 155L925 164L937 153L952 157z" fill="var(--snow)"/>
 <g transform="translate(20 38) scale(1.25)"><path d="M940 160Q949 116 946 72M956 160Q947 116 950 72" stroke="var(--ndl)" stroke-width="3" fill="none"/><path d="M948 40V64" stroke="var(--ndl)" stroke-width="2.500"/><path d="M922 68Q948 54 974 68Q948 80 922 68z" fill="var(--ndl)"/></g>
@@ -101,7 +100,7 @@ footer{border-top:1px solid var(--staple);padding-block:14px 28px;font-size:14px
 <p>Repertory and independent films around the city, read from each venue’s own website.</p>
 <button id="th" type="button"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path style="--c:light-dark(#ffe45c,transparent)" d="M11 4a9 9 0 1 0 11 11A8 8 0 0 1 11 4z"/><path style="--c:light-dark(transparent,#ffe45c)" d="M13 8a5 5 0 1 0 .01 0zM13 2v1M13 23v1M2 13h1M23 13h1M5.2 5.2l.7.7M20.1 20.1l.7.7M5.2 20.8l.7-.7M20.1 5.9l.7-.7"/></svg></button>
 </div><span class="st" style="top:4px;left:60px;rotate:-8deg"></span><span class="st" style="top:4px;right:64px;rotate:6deg"></span></div>
-<nav aria-label="Sections"><a href="#today">Today and tomorrow</a><a href="#calendar">Calendar</a><a href="#one-night">One night only</a><a href="#films">Find a film</a><a href="#venues">Venues</a></nav></header>
+<nav aria-label="Sections"><a href="#today">Today<span> and tomorrow</span></a><a href="#calendar">Calendar</a><a href="#one-night">One night<span> only</span></a><a href="#films">Find<span> a film</span></a><a href="#venues">Venues</a></nav></header>
 
 <main class="w" id="m"><p>Loading showtimes…</p></main>
 <footer><div class="w"><p id="upd"></p><p id="cr" class="mut"></p></div></footer>
@@ -124,7 +123,7 @@ const root=document.documentElement,sys=matchMedia('(prefers-color-scheme:dark)'
 const name=()=>{$('th').title=`Switch to ${dark()?'light':'dark'}`;$('th').setAttribute('aria-label',$('th').title)};
 $('th').onclick=()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch{}name()};sys.addEventListener('change',name);name();
 const star=a=>`<svg class="sh" width="30" height="24" viewBox="0 0 30 24" ${a}><g><path fill="none" style="fill:none" d="M2 2l12 9M9 1l8 7M1 9l10 7"/><path d="M20 8l2 4.6 5 .5-3.8 3.3 1.2 4.9-4.4-2.6-4.3 2.6 1.1-4.9-3.8-3.3 5-.5z"/></g></svg>`;
-const KEY=`<p class="key">${star('aria-hidden="true"')}means one night only</p>`;
+const KEY=`<p class="key">${star('aria-hidden="true"')}One night only</p>`;
 const row=(e,pic)=>{const x=F[e.title]||{},P=pic&&J.pics,y=x.year||e.year,more=[y&&!e.title.includes(y)?y:'',e.note].filter(Boolean).join('. ');
  return`<li class="row${P?'':' np'}">${P?`<div class="pin">${x.poster?`<img src="${safe(x.poster)}" alt="" loading="lazy" data-l="${esc(e.title[0])}">`:`<i aria-hidden="true">${esc(e.title.replace(/^(The|A) /,'')[0])}</i>`}</div>`:''}
 <div class="t"><h3><a class="go" href="${safe(e.url)}">${esc(e.title)}</a>${one(e)?star('role="img" aria-label="One night only"'):''}</h3>${more?`<p>${esc(more)}</p>`:''}</div>
@@ -133,12 +132,12 @@ const row=(e,pic)=>{const x=F[e.title]||{},P=pic&&J.pics,y=x.year||e.year,more=[
 <div class="tm">${e.times.map(t=>`<span class="${gone(e,t)?'gone':''}">${t12(t)}</span>`).join('')||`<em>${e.opens?'Opens, see':'See'} venue for times</em>`}</div>
 <svg class="ch" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></li>`};
 const rows=(L,pic)=>`<ul class="rows">${L.map(e=>row(e,pic)).join('')}</ul>`;
-const day=d=>(d===today?'Today, ':d===tom?'Tomorrow, ':'')+f(d,{weekday:'long'})+' '+f(d,{month:'long',day:'numeric'});
+const day=d=>(d===today?'Today, ':d===tom?'Tomorrow, ':'')+f(d,{weekday:'short'})+' '+f(d,{month:'short',day:'numeric'});
 const table=(d,key)=>{const L=S.filter(e=>e.date===d),a=L.filter(e=>!e.new),b=L.filter(e=>e.new);
- return`<section class="day"><div class="head"><h2 class="lab">${day(d)}</h2>${key?KEY:''}</div>
-${a.length?rows(a,1):`<p>${d===today?'No more repertory films or events today.':'No repertory films or events listed.'}</p>`}
+ return`<section class="day"><div class="head"><h2>${day(d)}</h2>${key?KEY:''}</div>
+${a.length?rows(a,1):b.length?'':'<p>Nothing is listed for this day.</p>'}
 ${b.length?`<details><summary>New releases (${b.length})</summary>${rows(b,1)}</details>`:''}</section>`};
-const list=(L,pic)=>[...new Set(L.map(e=>e.date))].map(d=>`<h3 class="lab">${day(d)}</h3>${rows(L.filter(e=>e.date===d),pic)}`).join('');
+const list=(L,pic)=>[...new Set(L.map(e=>e.date))].map(d=>`<h3 class="dt">${day(d)}</h3>${rows(L.filter(e=>e.date===d),pic)}`).join('');
 const film=e=>e.film||e.title,sortKey=t=>t.toLowerCase().replace(/^(the|a|an) /,''),plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f’']/g,'').toLowerCase();
 const atVenue=e=>!venue||e.theater===venue||(e.also||[]).includes(venue);
 let open=false,at=-1;
@@ -152,7 +151,7 @@ const opts=()=>{const L=matches();$('q').setAttribute('aria-expanded',open);$('o
 const found=()=>{const L=S.filter(e=>atVenue(e)&&(!chosen||film(e)===chosen));$('res').innerHTML=chosen||venue?list(L,!chosen)||'<p>That film is not coming up at this venue.</p>':`<p class="mut">${films().length} films and events are coming up. Choose one, or choose a venue, to see the dates.</p>`};
 const choose=k=>{chosen=q=k;$('q').value=k;open=false;at=-1;opts();found()};
 const V={
- today:()=>table(today,1)+table(tom),
+ today:()=>{const D=[today,tom].filter(d=>S.some(e=>e.date===d));return D.map((d,i)=>table(d,!i)).join('')||'<p>Nothing is listed for today or tomorrow. The calendar shows what is next.</p>'},
  calendar:()=>{const[y,m]=month.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),lead=new Date(Date.UTC(y,m-1,1)).getUTCDay(),last=S.at(-1)?.date.slice(0,7)||month;let c='';
   for(let i=1;i<=n;i++){const d=`${month}-${String(i).padStart(2,'0')}`,x=S.filter(e=>e.date===d&&!e.new);
    c+=`<button data-d="${d}" ${d<today?'disabled':''} aria-pressed="${d===pick}" aria-label="${f(d,{month:'long',day:'numeric'})}, ${x.length} listings"><b>${i}</b>${x.slice(0,4).map(e=>`<span class="tt">${esc(e.title)}</span>`).join('')}${x.length>4?`<small>and ${x.length-4} more</small>`:''}${x.length?`<em>${x.length}</em>`:''}</button>`}
