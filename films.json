@@ -43,6 +43,7 @@
 "King": {"film": "King", "year": 2026, "imdb": "tt28228084", "rt": "m/king_2026", "checked": "2026-12-29", "poster": "https://image.tmdb.org/t/p/w185/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg"},
 "Labyrinth": {"film": "Labyrinth", "year": 1986, "imdb": "tt0091369", "rt": "m/labyrinth", "checked": "2026-12-29", "poster": "https://image.tmdb.org/t/p/w185/pejayhTVBEL4w8YKSfrhOjjWVlH.jpg"},
 "Little Murders": {"film": "Little Murders", "year": 1971, "imdb": "tt0067350", "rt": "m/little_murders", "checked": "2026-12-29", "poster": "https://image.tmdb.org/t/p/w185/i2QOxh6pwgy1MUF4bBYDVdPwbWa.jpg"},
+"Lost in Translation": {"film": "Lost in Translation", "year": 2003, "imdb": "tt0335266", "rt": "m/lost_in_translation", "checked": "2026-12-29", "poster": "https://image.tmdb.org/t/p/w185/3jCLmYDIIiSMPujbwygNpqdpM8N.jpg"},
 "Mad Hot Ballroom": {"film": "Mad Hot Ballroom", "year": 2005, "imdb": "tt0438205", "rt": "m/mad_hot_ballroom", "checked": "2026-12-29", "poster": "https://image.tmdb.org/t/p/w185/1wDU19PTEdR30QdnLFw93scXto7.jpg"},
 "Master and Commander": {"film": "Master and Commander: The Far Side of the World", "year": 2003, "imdb": "tt0311113", "rt": "m/master_and_commander_the_far_side_of_the_world", "checked": "2026-12-29", "poster": "https://image.tmdb.org/t/p/w185/7ZUHF6P0vcA5v1Gm8NbRYyd9w4N.jpg"},
 "Milestones": {"film": "Milestones", "year": 1975, "imdb": "tt0073389", "rt": "m/milestones", "checked": "2026-12-29", "poster": "https://image.tmdb.org/t/p/w185/1cM1JQE8RDdsGEijsB9QZHEcXxh.jpg"},
