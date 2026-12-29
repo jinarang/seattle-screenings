@@ -1,0 +1,60 @@
+name: Daily refresh
+
+# Reads every venue's website each morning and updates the site. Runs on GitHub's own servers.
+on:
+  schedule:
+    - cron: "34 11 * * *"   # 3:34 am in Seattle in winter, 4:34 am in summer
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/refresh.py, .github/workflows/refresh.yml]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: film-links
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -q "requests<3" "playwright<2" && playwright install --with-deps chromium
+      - name: Read the venues
+        run: python scripts/refresh.py
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+      - name: Look up films
+        run: python scripts/film_links.py || echo "Film links not updated today"
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+      - name: Save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add showtimes.json films.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update listings $(TZ=America/Los_Angeles date +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made by a workflow does not rebuild GitHub Pages by itself, so ask for it.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "GitHub Pages is not on yet"
+      - name: Warn if a venue has not been read for 3 days
+        # Failing here makes GitHub email the repository's owner. The site has already been updated.
+        run: |
+          python - <<'PY'
+          import datetime as dt, json, sys
+          t = json.load(open("showtimes.json"))["theaters"].values()
+          old = [f"{v['name']} (last read {v['checked']})" for v in t if (dt.date.today() - dt.date.fromisoformat(v["checked"])).days >= 3]
+          if old: sys.exit("Not read for 3 days or more: " + ", ".join(old))
+          PY

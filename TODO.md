@@ -35,6 +35,7 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 
 ## Decisions so far
 
+- The daily refresh runs on GitHub (`.github/workflows/refresh.yml`, script `scripts/refresh.py`), with one small reader per venue. If a venue redesigns its website, its reader needs fixing; until then its stored listings stay, its "Last read" date stops moving, and after 3 days GitHub emails the repository's owner. Titles, years and notes corrected by hand in `showtimes.json` are kept.
 - Listings come only from venues' and organizers' own websites and the ticket pages they link to. No news sites or event guides.
 - A film's link goes to the venue's page for that film, then its ticket page, then the venue's calendar.
 - The daily refresh changes only `showtimes.json`. Do not edit that file by hand, because the next run overwrites it.
