@@ -1,0 +1,47 @@
+name: Weekly venue news
+
+# Looks for closures, moves and reopenings on the venues' websites, and opens an issue if there is something new.
+on:
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays, 5:17 am in Seattle in winter, 6:17 am in summer
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/venue_notes.py, .github/workflows/venue-notes.yml]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: venue-notes
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -q "requests<3" "playwright<2" && playwright install --with-deps chromium
+      - name: Read the venues' pages
+        run: python scripts/venue_notes.py
+      - name: Open an issue if there is news
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f issue.md ]; then gh issue create --title "$(cat issue-title.txt)" --body-file issue.md; else echo "Nothing new"; fi
+      - name: Remember what was reported
+        run: |
+          git add scripts/venue_news_seen.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Weekly venue news check"
+          git pull --rebase origin main
+          git push origin HEAD:main

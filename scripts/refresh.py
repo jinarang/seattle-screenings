@@ -511,6 +511,20 @@ def merge(tid, rows, stored):
     return [e for e in past if e["date"] >= oldest] + out
 
 
+def current_note(note, today=None):
+    """Drop a sentence such as "On winter break until January 4." once that day has come."""
+    today, keep = today or TODAY, []
+    for part in re.split(r"(?<=\.)\s+", note):
+        m = re.search(r"\b(until|through) ([A-Z][a-z]+)\.? (\d{1,2})\b(?:, (\d{4}))?", part)
+        if m and m[2].lower()[:3] in MONTHS:
+            mon, day = MONTHS[m[2].lower()[:3]], int(m[3])
+            end = min((dt.date(y, mon, day) for y in ([int(m[4])] if m[4] else range(today.year - 1, today.year + 2))), key=lambda d: abs((d - today).days))
+            if today > end or m[1] == "until" and today == end:
+                continue
+        keep.append(part)
+    return " ".join(keep)
+
+
 def check(d):
     for e in d["screenings"]:
         dt.date.fromisoformat(e["date"])
@@ -546,6 +560,8 @@ def main():
         print(f"{tid}: {len(new)} screenings, was {len(stored)}")
     if len(failed) == len(VENUES):
         sys.exit("No venue could be read")
+    for t in d["theaters"].values():
+        t["note"] = current_note(t.get("note") or "")
     d["screenings"].sort(key=lambda e: (e["date"], e["theater"], (e["times"] or ["99"])[0], e["title"]))
     d["updated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     check(d)
