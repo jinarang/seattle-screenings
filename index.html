@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="deco"><head><meta charset="utf-8">
+<html lang="en" data-theme="night"><head><meta charset="utf-8">
 <title>Seattle Screenings</title>
-<meta name="claude:search" content="Films at Seattle's independent and repertory theaters, refreshed daily. Opens on today and tomorrow, with tabs for a month calendar, one-night-only screenings, a film finder and the venues. Each film links to its venue listing, with IMDb and Rotten Tomatoes links where known. Two dark themes, switched with the button at the top right: Art Deco in black and gold, with the Space Needle, a ferry and Mount Rainier, and Night ferry, a moonlit view in blue.">
+<meta name="claude:search" content="Films at Seattle's independent and repertory theaters, refreshed daily. Opens on today and tomorrow, with tabs for a month calendar, one-night-only screenings, a film finder and the venues. Each film links to its venue listing, with IMDb and Rotten Tomatoes links where known. Two dark themes, switched with the button at the top right: Modern, a moonlit view in blue, and Art Deco in black and gold, with the Space Needle, a ferry and Mount Rainier.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bowlby+One&family=Jost:wght@400;500;600;700&family=Limelight&display=swap">
 <style>
@@ -158,7 +158,7 @@ const gone=(e,t)=>e.date===today&&t<=clock;
 let J,S=[],F={},pick=today,month=today.slice(0,7),q='',chosen='',venue='';
 const place=e=>e.place||J.theaters[e.theater]?.name||'',one=e=>!e.new&&!e.opens&&e.dates===1;
 // themes: the button steps through these in order, and the choice is remembered on this device
-const THEMES=[['deco','Art Deco'],['night','Night ferry']],root=document.documentElement;
+const THEMES=[['night','Modern'],['deco','Art Deco']],root=document.documentElement;
 const now=()=>Math.max(0,THEMES.findIndex(t=>t[0]===root.dataset.theme)),next=()=>THEMES[(now()+1)%THEMES.length];
 const name=()=>{$('th').title=`Change theme to ${next()[1]}`;$('th').setAttribute('aria-label',$('th').title)};
 $('th').onclick=()=>{root.dataset.theme=next()[0];try{localStorage.setItem('look',root.dataset.theme)}catch{}name()};name();
