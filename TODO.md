@@ -20,6 +20,7 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 - [ ] Central Cinema: most dates after January 2 have no showtimes yet. The daily refresh should fill in the next 10 days on each run; check that it does.
 - [ ] Tasveer: only posts showtimes a few days ahead.
 - [ ] Admiral Theater (West Seattle): not covered, because its site was behind a human-verification check. Decide whether to include it.
+- [ ] **Major chains.** Theaters like AMC and Regal may also have repertory screenings (classics, anniversary re-releases, one-off events). Add those to the site, leaving out the chains' regular new releases. First step: check which Seattle locations show them, and whether the chains' own websites can be read by the daily refresh.
 
 ## Ideas
 
