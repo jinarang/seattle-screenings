@@ -87,6 +87,7 @@ def main():
         if e.get("year"):
             wanted.setdefault(e["title"], (e.get("film") or e["title"], e["year"]))
     out, errors = {}, 0
+    print("TMDB key:", "found" if KEY else "missing, so no posters")
     for title, (film, year) in sorted(wanted.items()):
         x = old.get(title, {})
         if x.get("film") != film or x.get("year") != year:
