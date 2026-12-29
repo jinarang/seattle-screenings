@@ -266,7 +266,7 @@ def clockout(old):
     links, names = {}, {}
     for u, t in re.findall(r'<a\s+title="([^"]*)"[^>]*?\shref="([^"]+)"', get("https://clockoutlounge.com/tm-attraction/tuesdays-with-kev/")):
         d = re.search(r"([A-Z][a-z]+) (\d{1,2}), (20\d\d)", u)
-        if d:
+        if d and "/tm-event/" in t:
             date = dt.date(int(d[3]), MONTHS[d[1].lower()[:3]], int(d[2]))
             links[date], names[date] = t, re.sub(r" - (Mon|Tue|Wed|Thu|Fri|Sat|Sun) - .*$", "", html.unescape(u))
     out = []
