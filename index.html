@@ -148,7 +148,7 @@ button,input,select{font-family:Jost,Futura,"Century Gothic",sans-serif;border-c
 <nav aria-label="Sections"><a href="#today">Today<span> and tomorrow</span></a><a href="#calendar">Calendar</a><a href="#one-night">One night<span> only</span></a><a href="#films">Find<span> a film</span></a><a href="#venues">Venues</a></nav></header>
 
 <main class="w" id="m"><p>Loading showtimes…</p></main>
-<footer><div class="w"><p id="note" tabindex="-1"><svg class="sh" aria-hidden="true" width="30" height="24" viewBox="0 0 30 24"><g><path style="fill:none" d="M2 2l12 9M9 1l8 7M1 9l10 7"/><path class="s5" d="M20 8l2 4.6 5 .5-3.8 3.3 1.2 4.9-4.4-2.6-4.3 2.6 1.1-4.9-3.8-3.3 5-.5z"/><path class="s4" d="M20 5l1.7 7.3L29 14l-7.3 1.700L20 23l-1.700-7.300L11 14l7.300-1.700z"/></g></svg><span>Playing on this one night only.</span></p><p id="about" tabindex="-1"><span aria-hidden="true">*</span><span>Repertory and independent films around Seattle, read from each venue’s own website.</span></p>
+<footer><div class="w"><p id="note" tabindex="-1"><svg class="sh" aria-hidden="true" width="30" height="24" viewBox="0 0 30 24"><g><path style="fill:none" d="M2 2l12 9M9 1l8 7M1 9l10 7"/><path class="s5" d="M20 8l2 4.6 5 .5-3.8 3.3 1.2 4.9-4.4-2.6-4.3 2.6 1.1-4.9-3.8-3.3 5-.5z"/><path class="s4" d="M20 5l1.7 7.3L29 14l-7.3 1.700L20 23l-1.700-7.300L11 14l7.300-1.700z"/></g></svg><span>Playing on this one night only.</span></p><p id="about" tabindex="-1"><span aria-hidden="true">*</span><span>Repertory and independent films around Seattle, read from each venue’s own website. Major chains like AMC and Regal aren’t covered yet, though they may have repertory screenings too.</span></p>
 <p class="fine">Refreshed daily. <span id="upd"></span> Made by Claude Opus 5.6 and Jimmy. <span id="cr"></span></p></div></footer>
 
 <script>
@@ -235,8 +235,8 @@ Promise.all([get('showtimes.json'),get('films.json').catch(()=>({}))]).then(([j,
  S=j.screenings.map(e=>({...e,times:e.times||[],dates:n[key(e)].size})).filter(e=>e.date>today||e.date===today&&(!e.times.length||e.times.some(t=>t>clock))).sort((a,b)=>a.date.localeCompare(b.date)||(a.times[0]||'99').localeCompare(b.times[0]||'99'));
  pick=S.find(e=>!e.new)?.date||today;month=pick.slice(0,7);
  const u=new Date(j.updated);
- $('upd').textContent=`Listings updated ${u.toLocaleString('en-US',{timeZone:'America/Los_Angeles',weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}. ${Date.now()-u>144e6?'That is later than usual, so check':'Showtimes can change, so check'} with the venue before you go.`;
- $('cr').textContent=(Object.keys(x).length?'Film details from Wikidata. ':'')+(J.pics?'Posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.':'');
+ $('upd').textContent=`Last updated ${u.toLocaleString('en-US',{timeZone:'America/Los_Angeles',weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}. ${Date.now()-u>144e6?'That is later than usual, so check':'Showtimes can change, so check'} with the venue before you go.`;
+ $('cr').textContent=(Object.keys(x).length?'Film details from Wikidata. ':'')+(J.pics?'Posters from TMDB.':'');
  show();
 }).catch(e=>{console.error(e);$('m').innerHTML='<p>Showtimes did not load. Try reloading the page.</p>'});
 }
