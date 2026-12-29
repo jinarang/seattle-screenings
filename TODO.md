@@ -32,7 +32,6 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 
 - [ ] **Clearer title.** Some people cannot tell what the site is for. Options so far: keep "Seattle Screenings" and add a line such as "Classic, cult and indie films in Seattle theaters"; "Indie & Repertory Screenings around Seattle"; "Seattle Indie* Screenings"; "Seattle Rep* Screenings" (clashes with the Seattle Rep theater company). On hold.
 - [ ] **Mark the exceptions.** Films with more dates could say "Also Fri, Sat" in the small text under the title.
-- [ ] **Footnote wording.** Change it to "...each venue's own website. (See about tab for full list)." There is no About tab yet: the full list is in the Venues tab, so either name that tab or rename it to About.
 
 ## Decisions so far
 
