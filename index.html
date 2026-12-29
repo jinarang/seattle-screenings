@@ -78,13 +78,14 @@ nav{flex-wrap:nowrap}nav a{font-size:14px;padding:11px 4px}nav span{display:none
 .cal button{min-height:50px;padding:6px 2px;align-items:center}.cal .tt,.cal small{display:none}.cal em{display:block;font-weight:600}.cal>span{font-size:13px;padding:0;text-align:center}
 .v{grid-template-columns:minmax(0,1fr)}.v button{justify-self:start}.mon h2{flex:1;min-width:0}
 }
+@media(min-width:961px){.art{min-height:170px;padding-top:20px}.art>svg{inset:auto 56px 0 auto;width:660px;height:170px;overflow:visible}.art h1{font-size:40px}.art p{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 </head><body>
 
 <header class="w"><div class="pos"><div class="art"><svg aria-hidden="true" viewBox="0 0 1280 330" preserveAspectRatio="xMaxYMax slice">
-<path d="M0 0h1280v330H0z" fill="var(--s3)"/><path d="M0 0h1280v84H0z" fill="var(--s1)"/><path d="M0 84q320-34 640 0t640 0v80H0z" fill="var(--s2)"/>
+<path d="M-1400 0h3100v330h-3100z" fill="var(--s3)"/><path d="M-1400 0h1401v112h-1401zM1279 0h421v85h-421z" fill="var(--s1)"/><path d="M-1400 84h760q320 34 641 0v80h-1401zM1279 84h421v80h-421z" fill="var(--s2)"/><path d="M-1400 238h3100v92h-3100z" fill="var(--sea)"/><path d="M0 0h1280v84H0z" fill="var(--s1)"/><path d="M0 84q320-34 640 0t640 0v80H0z" fill="var(--s2)"/>
 <g fill="var(--night)"><circle cx="560" cy="66" r="2.500"/><circle cx="640" cy="104" r="2"/><circle cx="700" cy="60" r="2"/><circle cx="850" cy="96" r="2.500"/><circle cx="892" cy="58" r="2"/><circle cx="1010" cy="84" r="2"/><circle cx="1070" cy="128" r="2.500"/><circle cx="1230" cy="150" r="2"/><circle cx="520" cy="130" r="2"/></g>
 <circle cx="770" cy="206" r="62" fill="var(--sun)"/><circle class="mo" cx="770" cy="110" r="62" fill="var(--night)"/>
 <path d="M430 236l70-62 34 24 62-84 48 60 34-26 74 74 60-40 44 36 70-92 66 78 48-34 76 66 40-26 124 70v90H430z" fill="var(--mtn)"/>
@@ -95,7 +96,7 @@ nav{flex-wrap:nowrap}nav a{font-size:14px;padding:11px 4px}nav span{display:none
 <path d="M944 252h232l-18 26H966z" fill="var(--boat)"/><path d="M964 232h192v20H964zM1000 214h118v18h-118zM1036 200h40v14h-40z" fill="var(--boat)"/><path d="M944 262h226l-4 6H950z" fill="#0f7a5c"/>
 <path d="M976 238h10v8h-10zM996 238h10v8h-10zM1016 238h10v8h-10zM1036 238h10v8h-10zM1056 238h10v8h-10zM1076 238h10v8h-10zM1096 238h10v8h-10zM1116 238h10v8h-10zM1136 238h10v8h-10z" fill="#ffcf4d"/>
 <path d="M0 304q160-16 320 0t320 0 320 0 320 0v26H0z" fill="var(--bar)"/>
-</svg>
+<path d="M-1280 304q160-16 320 0t320 0 320 0 321 0v26h-1281zM1279 304q160-16 320 0v26h-320z" fill="var(--bar)"/></svg>
 <h1>Seattle Screenings</h1>
 <p>Repertory and independent films around the city, read from each venue’s own website.</p>
 <button id="th" type="button"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path style="--c:light-dark(#ffe45c,transparent)" d="M11 4a9 9 0 1 0 11 11A8 8 0 0 1 11 4z"/><path style="--c:light-dark(transparent,#ffe45c)" d="M13 8a5 5 0 1 0 .01 0zM13 2v1M13 23v1M2 13h1M23 13h1M5.2 5.2l.7.7M20.1 20.1l.7.7M5.2 20.8l.7-.7M20.1 5.9l.7-.7"/></svg></button>
@@ -103,7 +104,7 @@ nav{flex-wrap:nowrap}nav a{font-size:14px;padding:11px 4px}nav span{display:none
 <nav aria-label="Sections"><a href="#today">Today<span> and tomorrow</span></a><a href="#calendar">Calendar</a><a href="#one-night">One night<span> only</span></a><a href="#films">Find<span> a film</span></a><a href="#venues">Venues</a></nav></header>
 
 <main class="w" id="m"><p>Loading showtimes…</p></main>
-<footer><div class="w"><p id="upd"></p><p id="cr" class="mut"></p></div></footer>
+<footer><div class="w"><p>Repertory and independent films around the city, read from each venue’s own website.</p><p id="upd"></p><p id="cr" class="mut"></p></div></footer>
 
 <script>
 {
