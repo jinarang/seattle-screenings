@@ -27,11 +27,12 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 - [ ] **Monthly venue check.** Look for new, closed or moved venues and film forums, and send a list to approve. It should not change the site by itself.
 - [ ] **Social media.** Decide whether to track venues' own accounts. Instagram often blocks automated reading.
 - [ ] **Custom web address** in place of the github.io one.
+- [ ] **Use the telephone pole poster wall.** Large posters as tilted flyers, kept as a mockup with made-up posters in `design/telephone-pole.html`. Kept for later. It could suit the One night only tab.
 
 ## Decisions so far
 
 - Listings come only from venues' and organizers' own websites and the ticket pages they link to. No news sites or event guides.
 - A film's link goes to the venue's page for that film, then its ticket page, then the venue's calendar.
 - The daily refresh changes only `showtimes.json`. Do not edit that file by hand, because the next run overwrites it.
-- The design is our own: a timetable by start time, with tabs. It should not borrow the look of pdxmovietimes.com, which inspired the idea of one page for a whole city's screenings.
+- The design is our own: flyers stapled to a telephone pole, under a banner of mountains, a ferry and the Space Needle. Tabs are tear-off strips, a shooting star marks one-night-only films, and each showing gets its own box. Light or dark follows the reader's system unless they press the button. It should not borrow the look of pdxmovietimes.com, which inspired the idea of one page for a whole city's screenings.
 - `films.json` is written by `scripts/film_links.py`, which GitHub runs whenever the listings change.
