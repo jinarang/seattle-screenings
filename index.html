@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Seattle Screenings</title>
+<meta name="claude:search" content="Showtimes for Seattle's independent and repertory movie theaters on one page, updated daily. Shows what is on tonight, one-night-only screenings coming up, and a day-by-day list. People filter by theater, search, star films and add a screening to their calendar. Yellow movie marquee header.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Work+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17130a);--ink:light-dark(#17130a,#fbf3dc);--mut:light-dark(#625b4b,#b9ad90);--line:light-dark(#17130a,#5d5238);--soft:light-dark(#ddd6c4,#3a3322);--sun:light-dark(#ffc81f,#5c4300);--red:light-dark(#c2210f,#ff9076)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:36px}p{margin:8px 0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.w{max-width:1080px;margin:auto;padding:32px 16px}.mut{color:var(--mut)}
+button,input{font:500 16px "Work Sans",sans-serif;color:inherit;background:none;border:2px solid var(--line);min-height:44px;padding:0 14px;border-radius:0}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--sun)}.top h1{font-size:clamp(38px,7vw,60px)}
+.sign{margin-top:20px;background:radial-gradient(circle at 10px 10px,#fff4c4 0 4px,transparent 5px) 0 0/20px 20px #c2210f;padding:20px}
+.board{background:#fffdf4;color:#17130a;padding:18px 20px}
+.board h2{font-size:26px;color:#c2210f;margin-bottom:6px}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:2px solid #d9d2bd;padding:9px 0}
+.board b{font:800 clamp(22px,3.6vw,32px)/1.05 "Big Shoulders Display",Impact,sans-serif}
+.board span{text-align:right;font-size:15px;flex:none;max-width:46%}
+</style>
+<header class="top"><div class="w">
+<h1>Seattle Screenings</h1>
+<p>What is on at the city’s independent and repertory theaters, gathered from their own websites every morning.</p>
+<div class="sign"><div class="board"><h2 id="bt">Loading showtimes</h2><ul id="board"></ul></div></div>
+<p id="upd" style="font-size:15px;margin-top:14px"></p>
+</div></header>
+
+<style>
+.once{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 28px;margin-top:14px}
+.once a{display:block;text-decoration:none;border-top:2px solid var(--line);padding:12px 0 16px}
+.once a:hover b{text-decoration:underline}.once b{display:block;font-weight:700;line-height:1.25}
+.once i{font-style:normal;font-weight:700;color:var(--red);font-size:15px}.once span{color:var(--mut);font-size:15px}
+</style>
+<main>
+<section class="w" id="s1"><h2>One night only</h2><p class="mut">Repertory films and events with a single date, over the next two weeks.</p><div class="once" id="once"></div></section>
+<section class="w" id="s2" hidden><h2>Just added</h2><p class="mut">Repertory films and events that turned up in the last three days.</p><div class="once" id="fresh"></div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.tools input{flex:1 1 100%;max-width:420px}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;border-top:3px solid var(--line);padding:16px 0 20px}
+.day h3{font-size:28px}.day h3 small{display:block;font:500 15px "Work Sans",sans-serif;color:var(--mut)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--soft)}
+.r:first-of-type{padding-top:0}.r b{font-size:18px;line-height:1.25}.r em{font-style:normal;font-weight:700;font-size:14px;color:var(--red);white-space:nowrap}
+.r p{margin:2px 0 0;font-size:15px}.act{display:flex;gap:4px;align-items:start}
+.act a,.act button{border:0;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center}
+.act svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.act [aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.day{grid-template-columns:minmax(0,1fr);gap:12px}.day h3 small{display:inline;margin-left:8px}}
+</style>
+<section class="w"><h2>Day by day</h2>
+<div class="tools"><input id="q" type="search" placeholder="Search films" aria-label="Search films"></div>
+<div class="tools" id="chips" role="group" aria-label="Filter by theater"></div>
+<p class="mut" id="n" aria-live="polite"></p>
+<div id="days"></div><button id="more" hidden>Show later dates</button></section>
+
+<style>
+.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 40px;margin-top:14px}
+.th>div{border-top:2px solid var(--line);padding:14px 0 18px}.th h3{font-size:24px}.th p{margin:4px 0;font-size:15px}.late{color:var(--red);font-weight:700}
+</style>
+<section class="w" style="padding-bottom:64px"><h2>The theaters</h2><p class="mut">If a date here is more than a day or two old, that theater’s site could not be read since, so check it directly.</p><div class="th" id="th"></div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const safe=u=>/^https:\/\//.test(u||'')?esc(u):'#';
+// Seattle's clock, wherever the reader is
+const P=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+const today=`${P.year}-${P.month}-${P.day}`,clock=`${P.hour}:${P.minute}`;
+const D=s=>new Date(s+'T12:00:00Z'),plus=(s,n)=>new Date(+D(s)+n*864e5).toISOString().slice(0,10);
+const f=(s,o)=>D(s).toLocaleDateString('en-US',{timeZone:'UTC',...o});
+const long=s=>f(s,{weekday:'short',month:'short',day:'numeric'});
+const t12=t=>{if(t==='24:00')return'midnight';const[h,m]=t.split(':').map(Number);return`${h%12||12}${m?':'+String(m).padStart(2,'0'):''} ${h<12?'am':'pm'}`};
+const times=e=>e.times.length?e.times.map(t12).join(', '):e.opens?'opens, times on theater site':'time on theater site';
+let J,S=[],th='all',mine=new Set,span=14;
+try{mine=new Set(JSON.parse(localStorage.getItem('saved')||'[]'))}catch{}
+const key=e=>e.title.toLowerCase(),place=e=>e.place||J.theaters[e.theater]?.name||'';
+const once=e=>!e.new&&!e.opens&&e.dates===1;
+const cal=e=>{const t=e.times.find(x=>e.date>today||x>clock)||e.times[0],c=n=>new Date(n).toISOString().replace(/[-:]|\.\d+/g,'').slice(0,15);
+ let d;if(t){const[h,m]=t.split(':');const s=Date.UTC(...e.date.split('-').map((v,i)=>i===1?v-1:+v),+h,+m);d=c(s)+'/'+c(s+72e5)}else d=e.date.replace(/-/g,'')+'/'+plus(e.date,1).replace(/-/g,'');
+ return'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/Los_Angeles&text='+encodeURIComponent(e.title)+'&dates='+d+'&location='+encodeURIComponent(place(e)+', Seattle')+'&details='+encodeURIComponent('Showtimes: '+times(e)+'\n'+(e.url||''))};
+const row=e=>`<div class="r"><div><b><a href="${safe(e.url)}">${esc(e.title)}</a></b> ${once(e)?'<em>One night only</em>':''}<p>${esc(place(e))}, ${times(e)}${e.note?`. <span class="mut">${esc(e.note)}</span>`:''}</p></div>
+<div class="act"><button data-s="${esc(key(e))}" aria-pressed="${mine.has(key(e))}" aria-label="Star ${esc(e.title)}" title="Star"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.700l6.200-.900z"/></svg></button><a href="${esc(cal(e))}" aria-label="Add ${esc(e.title)} to Google Calendar" title="Add to Google Calendar"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M12 12.500v5M9.500 15h5"/></svg></a></div></div>`;
+const card=e=>`<a href="${safe(e.url)}"><i>${e.date===today?'Tonight':long(e.date)}, ${times(e)}</i><b>${esc(e.title)}</b><span>${esc(place(e))}</span></a>`;
+const days=()=>{
+ const q=$('q').value.trim().toLowerCase(),L=S.filter(e=>(th==='all'||th==='mine'&&mine.has(key(e))||e.theater===th||(e.also||[]).includes(th))&&e.title.toLowerCase().includes(q));
+ const cut=q||th!=='all'?'9999':plus(today,span),V=L.filter(e=>e.date<cut);
+ $('days').innerHTML=[...new Set(V.map(e=>e.date))].map(d=>{const x=V.filter(e=>e.date===d),a=x.filter(e=>!e.new),b=x.filter(e=>e.new);
+  return`<div class="day"><h3>${d===today?'Today':d===plus(today,1)?'Tomorrow':f(d,{weekday:'long'})}<small>${f(d,{month:'long',day:'numeric'})}</small></h3><div>${a.map(row).join('')||'<p class="mut">No repertory listings.</p>'}${b.length?`<details ${q||th!=='all'?'open':''}><summary>New releases (${b.length})</summary>${b.map(row).join('')}</details>`:''}</div></div>`}).join('');
+ $('n').textContent=V.length?'':th==='mine'?'Star a film and it will be kept here, on this device.':'Nothing listed for that yet.';
+ $('more').hidden=L.length===V.length;
+};
+const chips=()=>$('chips').innerHTML=[['all','All theaters'],['mine','Starred'],...Object.entries(J.theaters).map(([k,v])=>[k,v.name])].map(([k,v])=>`<button id="c-${esc(k)}" data-k="${esc(k)}" aria-pressed="${th===k}">${esc(v)}</button>`).join('');
+const start=j=>{
+ J=j;const n={};
+ for(const e of j.screenings)(n[e.theater+key(e)]??=new Set).add(e.date);
+ S=j.screenings.map(e=>({...e,times:e.times||[],dates:n[e.theater+key(e)].size})).filter(e=>e.date>today||e.date===today&&(!e.times.length||e.times.some(t=>t>clock))).sort((a,b)=>a.date.localeCompare(b.date)||(a.times[0]||'99').localeCompare(b.times[0]||'99'));
+ let bd=today,B=S.filter(e=>e.date===bd&&!e.new);
+ if(!B.length){bd=S.find(e=>!e.new)?.date;B=S.filter(e=>e.date===bd&&!e.new)}
+ $('bt').textContent=!bd?'Nothing listed yet':bd===today?'Still to come today':bd===plus(today,1)?'Tomorrow, '+long(bd):long(bd);
+ $('board').innerHTML=B.slice(0,8).map(e=>`<li><b>${esc(e.title)}</b><span>${esc(place(e))}<br>${times(e)}</span></li>`).join('');
+ const u=new Date(j.updated),h=(Date.now()-u)/36e5;
+ $('upd').textContent=`Listings updated ${u.toLocaleString('en-US',{timeZone:'America/Los_Angeles',weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}.${h>40?' That is later than usual, so check with the theater before you go.':''}`;
+ const O=S.filter(e=>once(e)&&e.date<plus(today,14));$('once').innerHTML=O.map(card).join('');$('s1').hidden=!O.length;
+ const seen=new Set,N=S.filter(e=>{if(e.new||e.added<=j.launched||e.added<plus(today,-3)||seen.has(key(e)))return false;seen.add(key(e));return true});
+ $('fresh').innerHTML=N.map(card).join('');$('s2').hidden=!N.length;
+ $('th').innerHTML=Object.values(j.theaters).map(t=>`<div><h3>${esc(t.name)}</h3><p class="mut">${esc(t.address)}</p>${t.note?`<p>${esc(t.note)}</p>`:''}<p><a href="${safe(t.url)}">Theater calendar</a>, <span class="${t.checked<plus(today,-1)?'late':'mut'}">last read ${long(t.checked)}</span></p></div>`).join('');
+ chips();days();
+};
+$('q').addEventListener('input',days);
+$('more').addEventListener('click',()=>{span+=21;days()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;th=b.dataset.k;chips();days();$('c-'+th).focus()});
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;mine.has(k)?mine.delete(k):mine.add(k);
+ try{localStorage.setItem('saved',JSON.stringify([...mine]))}catch{}
+ document.querySelectorAll('[data-s]').forEach(x=>x.dataset.s===k&&x.setAttribute('aria-pressed',mine.has(k)))});
+fetch('showtimes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(e=>{console.error(e);$('bt').textContent='Showtimes did not load. Try reloading the page.'});
+}
+</script>
+</body></html>
