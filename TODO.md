@@ -23,6 +23,7 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 
 ## Ideas
 
+- [ ] **Add to calendar.** Removed for now, because one link per film did not say which showing it meant. Suggestion: make each showtime its own button, so clicking "7 pm" adds that showing.
 - [ ] **Monthly venue check.** Look for new, closed or moved venues and film forums, and send a list to approve. It should not change the site by itself.
 - [ ] **Social media.** Decide whether to track venues' own accounts. Instagram often blocks automated reading.
 - [ ] **Custom web address** in place of the github.io one.
