@@ -4,7 +4,7 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 
 ## Setup
 
-- [ ] Add a free TMDB key so posters appear (Settings > Secrets and variables > Actions > New repository secret, named `TMDB_KEY`).
+- [x] Add a free TMDB key so posters appear (Settings > Secrets and variables > Actions > New repository secret, named `TMDB_KEY`).
 - [x] Turn on GitHub Pages (Settings > Pages > Deploy from a branch > `main`, `/ (root)`) and check that the live site loads.
 - [ ] Confirm that the first overnight refresh worked: a commit called "Update listings 2026-12-29", and that date on the site.
 
