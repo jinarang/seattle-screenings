@@ -32,6 +32,8 @@ NEWS = re.compile(
     r"|\brenovat|\bremodel|\brelocat|\bmoving (to|into)\b|\bnew (location|home|address|owner|ownership|management)\b|\blong[- ]term lease\b", re.I)
 # The sentence must be about the place, or a film's synopsis ("a closed town") would count as news.
 PLACE = re.compile(r"\b(we|we[’']re|we[’']ll|our|us|theat(er|re)s?|cinemas?|lounge|venue|box office|building|screens?|siff|uptown|downtown|film center|film forum|egyptian|beacon|grand illusion|tasveer|majestic|varsity)\b", re.I)
+# These are clear enough by themselves, as in the calendar entry "NWFF Winter Break".
+CLEAR = re.compile(r"\b(winter|holiday) (break|closure)\b|\b(temporarily|permanently) closed\b|\bgrand (re-?)?opening\b|\bon hiatus\b", re.I)
 NOT = re.compile(r"closed[- ]caption", re.I)
 FILE = "scripts/venue_news_seen.json"
 
@@ -40,7 +42,7 @@ def sentences(body):
     for line in body.split("\n"):
         for s in re.split(r"(?<=[.!?])\s+", line.strip()):
             s = re.sub(r"\s+", " ", s)
-            if 15 <= len(s) <= 400 and NEWS.search(s) and PLACE.search(s) and not NOT.search(s):
+            if 10 <= len(s) <= 400 and (CLEAR.search(s) or NEWS.search(s) and PLACE.search(s)) and not NOT.search(s):
                 yield s[:300]
 
 
@@ -84,7 +86,9 @@ def main():
         json.dump(seen, f, ensure_ascii=False, indent=1)
     if unread:
         print("Not read:", *unread, sep="\n  ")
-    if not news:
+    # A page that fails now and then is normal, so say so only when a venue had no readable page at all.
+    lost = [tid for tid, urls in PAGES.items() if all(any(x.startswith(u + " (") for x in unread) for u in urls)]
+    if not news and not lost:
         return
     out = ["@jinarang, the weekly check found new wording on these venues' websites. Does a venue note on the About tab need changing?", ""]
     for tid, items in news.items():
@@ -92,12 +96,14 @@ def main():
         for s, url in items:
             s = re.sub(r"[`<>\[\]]", "", s).replace("@", "@\u200b")
             out += [f"> {s}", f"> ([page]({url}))", ""]
+    if lost:
+        out += ["### Could not be read this week", ", ".join(theaters[t]["name"] for t in lost) + ". If this repeats, the page address in `scripts/venue_notes.py` may need updating.", ""]
     out += ["To change a note, edit `note` for that venue at the top of [showtimes.json](../blob/main/showtimes.json), or paste this into a chat with Claude. "
             "If nothing needs changing, close this issue. The same sentence is not reported again."]
     with open("issue.md", "w", encoding="utf-8") as f:
         f.write("\n".join(out))
     with open("issue-title.txt", "w", encoding="utf-8") as f:
-        f.write("Venue news to check: " + ", ".join(theaters[t]["name"] for t in news))
+        f.write("Venue news to check: " + ", ".join(theaters[t]["name"] for t in [*news, *lost]))
 
 
 if __name__ == "__main__":
