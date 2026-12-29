@@ -28,10 +28,10 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 - [ ] **Monthly venue check.** Look for new, closed or moved venues and film forums, and send a list to approve. It should not change the site by itself.
 - [ ] **Social media.** Decide whether to track venues' own accounts. Instagram often blocks automated reading.
 - [ ] **Custom web address** in place of the github.io one.
-- [ ] **Use the telephone pole poster wall.** Large posters as tilted flyers, kept as a mockup with made-up posters in `design/telephone-pole.html`. Kept for later. It could suit the One night only tab.
+- [ ] **Use the telephone pole poster wall.** Large posters as tilted flyers, kept as a mockup with made-up posters in `design/telephone-pole.html`. Kept for later.
 
 - [ ] **Clearer title.** Some people cannot tell what the site is for. Options so far: keep "Seattle Screenings" and add a line such as "Classic, cult and indie films in Seattle theaters"; "Indie & Repertory Screenings around Seattle"; "Seattle Indie* Screenings"; "Seattle Rep* Screenings" (clashes with the Seattle Rep theater company). On hold.
-- [ ] **Consider dropping the One night only tab.** By design, most repertory screenings are special one-time occasions.
+- [ ] **Mark the exceptions.** Films with more dates could say "Also Fri, Sat" in the small text under the title.
 - [ ] **Footnote wording.** Change it to "...each venue's own website. (See about tab for full list)." There is no About tab yet: the full list is in the Venues tab, so either name that tab or rename it to About.
 
 ## Decisions so far
@@ -40,5 +40,5 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 - A film's link goes to the venue's page for that film, then its ticket page, then the venue's calendar.
 - The daily refresh changes only `showtimes.json`. Do not edit that file by hand, because the next run overwrites it.
 - The design is our own, with two dark themes and no light mode. The palette button at the top right steps through them and the choice is remembered on that device. **Art Deco** is black and gold, with the Space Needle, a ferry and Mount Rainier in a stepped frame, and ticket-shaped showtimes. **Night ferry** (the default) is the blue moonlit banner with tear-off tabs. To add a theme, copy a theme block in `index.html` and add its name to `THEMES`.
-- Rows stay compact: title with year, IMDb and RT on the left, venue in the middle, times on the right, on phones too. A shooting star marks one-night-only films and links to the note at the bottom. Heavy display lettering is for the title and headings only. It should not borrow the look of pdxmovietimes.com, which inspired the idea of one page for a whole city's screenings.
+- Rows stay compact: title with year, IMDb and RT on the left, venue in the middle, times on the right, on phones too. There is no "one night only" tab or marker: about two thirds of the films play a single date, so it did not help anyone choose. Heavy display lettering is for the title and headings only. It should not borrow the look of pdxmovietimes.com, which inspired the idea of one page for a whole city's screenings.
 - `films.json` is written by `scripts/film_links.py`, which GitHub runs whenever the listings change.
