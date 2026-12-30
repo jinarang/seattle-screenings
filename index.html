@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="night"><head><meta charset="utf-8">
 <title>Seattle Screenings</title>
-<meta name="claude:search" content="Films at Seattle's independent and repertory theaters, refreshed daily. Opens on today and tomorrow, with tabs for a month calendar, a film finder, and an about tab that lists the venues. Each film links to its venue listing, with IMDb and Rotten Tomatoes links where known. Two dark themes, switched with the button at the top right: Night ferry, a moonlit view in blue, and Art Deco in black and gold, with the Space Needle, a ferry and Mount Rainier.">
+<meta name="claude:search" content="Films at Seattle's independent and repertory theaters, refreshed daily. Opens on today and tomorrow, with tabs for a month calendar, a film finder and the venues. Each film links to its venue listing, with IMDb and Rotten Tomatoes links where known. Two dark themes, switched with the button at the top right: Night ferry, a moonlit view in blue, and Art Deco in black and gold, with the Space Needle, a ferry and Mount Rainier.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bowlby+One&family=Jost:wght@400;500;600;700&family=Limelight&display=swap">
 <style>
@@ -112,7 +112,7 @@ button,input,select{font-family:Jost,Futura,"Century Gothic",sans-serif;border-c
 #th,:root[data-theme] #th{background:none}#th svg{width:20px;height:20px;opacity:.5;transition:opacity .15s}#th:hover svg,#th:focus-visible svg{opacity:1}
 @media(max-width:760px){:root[data-theme=night] .art h1{font-size:clamp(18px,6.2vw,27px)}:root[data-theme=deco] .art h1{font-size:clamp(19px,6.8vw,30px)}:root[data-theme=deco] .art>svg.dp{width:min(100% - 28px,340px);margin-inline:auto}}
 @media(min-width:440px) and (max-width:760px){.art>svg.sea{inset:auto 26px 0 auto;width:346px;height:89px;overflow:visible}}
-.abt{max-width:68ch}.abt p{margin:0 0 10px}
+.abt{margin:0 0 8px}.abt p{max-width:68ch;margin:0 0 10px}
 .fine{margin:0;font-size:12.5px;line-height:1.5;color:var(--mut);max-width:88ch}
 </style>
 <script>try{const t=localStorage.getItem('look');if(t==='night'||t==='deco')document.documentElement.dataset.theme=t}catch{}</script>
@@ -136,10 +136,11 @@ button,input,select{font-family:Jost,Futura,"Century Gothic",sans-serif;border-c
 <h1>Seattle Screenings</h1>
 <button id="th" type="button"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path d="M13 3a10 10 0 1 0 0 20c1.800 0 2.300-1.200 1.700-2.500-.8-1.800.2-3.500 2.300-3.500h2.500c2 0 3.500-1.500 3.500-4C23 7 18.500 3 13 3z"/><circle cx="8" cy="13" r="1.700"/><circle cx="10.500" cy="8.500" r="1.700"/><circle cx="15.500" cy="8" r="1.700"/><circle cx="19" cy="11.500" r="1.500"/></svg></button>
 </div><span class="st" style="top:4px;left:60px;rotate:-8deg"></span><span class="st" style="top:4px;right:64px;rotate:6deg"></span></div>
-<nav aria-label="Sections"><a href="#today">Today &amp; tomorrow</a><a href="#calendar">Calendar</a><a href="#films">Find<span> a film</span></a><a href="#about">About</a></nav></header>
+<nav aria-label="Sections"><a href="#today">Today &amp; tomorrow</a><a href="#calendar">Calendar</a><a href="#films">Find<span> a film</span></a><a href="#venues">Venues</a></nav></header>
 
 <main class="w" id="m"><p>Loading showtimes…</p></main>
-<footer><div class="w"><p class="fine"><span id="upd"></span> Made by Claude Opus 5.6 and Jimmy. <span id="cr"></span></p></div></footer>
+<footer><div class="w"><details class="abt"><summary>About this site</summary><p>This website lists repertory and independent film screenings from about a dozen venues in Seattle (see the <a href="#venues">Venues tab</a>). Listings are refreshed daily.</p><p>Note: Major chains like AMC and Regal aren’t covered, but they may have repertory screenings too.</p></details>
+<p class="fine"><span id="upd"></span> Made by Claude Opus 5.6 and Jimmy. <span id="cr"></span></p></div></footer>
 
 <script>
 {
@@ -193,9 +194,9 @@ const V={
   return`<div class="mon"><button data-m="-1" aria-label="Earlier month" ${month<=today.slice(0,7)?'disabled':''}>←</button><h2>${f(month+'-01',{month:'long',year:'numeric'})}</h2><button data-m="1" aria-label="Later month" ${month>=last?'disabled':''}>→</button></div>
 <div class="cal">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w=>`<span>${w}</span>`).join('')}${'<span></span>'.repeat(lead)}${c}</div><div id="pick">${table(pick,1)}</div>`},
  films:()=>`<div class="head"><h2>Find a film</h2></div><div class="tools"><div class="cb"><label for="q">Film</label><div><input id="q" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" placeholder="Choose or type a title" value="${esc(q)}"><button id="x" tabindex="-1"></button></div><ul id="opts" role="listbox" aria-label="Films" hidden></ul></div><div><label for="ven">Venue</label><select id="ven"><option value="">Any venue</option>${Object.entries(J.theaters).map(([k,t])=>`<option value="${esc(k)}" ${k===venue?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div></div><div id="res"></div>`,
- about:()=>`<div class="head"><h2>About</h2></div><div class="abt"><p>This website lists repertory and independent film screenings from about a dozen venues in Seattle — see below. Listings are refreshed daily.</p><p>Note: Major chains like AMC and Regal aren’t covered, but they may have repertory screenings too.</p></div><h3 class="dt">Venues</h3><div class="rows">${Object.entries(J.theaters).map(([k,t])=>`<div class="v"><div><h3>${esc(t.name)}</h3>${t.address.split('; ').map(a=>`<p class="mut"><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`${t.name} ${a.replace(/^[^,]*, /,'')}, Seattle, WA`)}">${esc(a)}</a></p>`).join('')}</div><div>${t.note?`<p>${esc(t.note)}</p>`:''}<p><a href="${safe(t.url)}">Venue website</a> <span class="${t.checked<plus(today,-1)?'old':'mut'}">Last read ${f(t.checked,{month:'short',day:'numeric'})}</span></p></div><button data-v="${esc(k)}">See its films</button></div>`).join('')}</div><p>If “last read” is more than a day or so old, that site could not be read since, so check it directly.</p>`
+ venues:()=>`<div class="head"><h2>Venues</h2></div><div class="rows">${Object.entries(J.theaters).map(([k,t])=>`<div class="v"><div><h3>${esc(t.name)}</h3>${t.address.split('; ').map(a=>`<p class="mut"><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`${t.name} ${a.replace(/^[^,]*, /,'')}, Seattle, WA`)}">${esc(a)}</a></p>`).join('')}</div><div>${t.note?`<p>${esc(t.note)}</p>`:''}<p><a href="${safe(t.url)}">Venue website</a> <span class="${t.checked<plus(today,-1)?'old':'mut'}">Last read ${f(t.checked,{month:'short',day:'numeric'})}</span></p></div><button data-v="${esc(k)}">See its films</button></div>`).join('')}</div><p>If “last read” is more than a day or so old, that site could not be read since, so check it directly.</p>`
 };
-const show=()=>{const h=location.hash.slice(1).replace('venues','about'),k=V[h]?h:'today';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('m').dataset.v=k;$('m').innerHTML=V[k]();open=false;if(k==='films'){opts();found()}};
+const show=()=>{const h=location.hash.slice(1).replace('about','venues'),k=V[h]?h:'today';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('m').dataset.v=k;$('m').innerHTML=V[k]();open=false;if(k==='films'){opts();found()}};
 addEventListener('hashchange',()=>{if(J){show();scrollTo(0,0)}});
 $('m').addEventListener('error',e=>{if(e.target.tagName==='IMG'){const i=document.createElement('i');i.textContent=e.target.dataset.l;e.target.replaceWith(i)}},true);
 $('m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{d,m,v}=b.dataset;
