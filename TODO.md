@@ -35,6 +35,8 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 
 ## Decisions so far
 
+- Venue notes are checked every Monday (`.github/workflows/venue-notes.yml`, script `scripts/venue_notes.py`). With the `ANTHROPIC_API_KEY` secret, Claude Sonnet reads the venues' pages and may change a note only if it quotes a sentence that is on the page; each change is a commit with that sentence. Without the secret, new wording is reported as an issue.
+- The venues have their own tab. "About this site" is a fold-out at the bottom of every tab.
 - The daily refresh runs on GitHub (`.github/workflows/refresh.yml`, script `scripts/refresh.py`), with one small reader per venue. If a venue redesigns its website, its reader needs fixing; until then its stored listings stay, its "Last read" date stops moving, and after 3 days GitHub emails the repository's owner. Titles, years and notes corrected by hand in `showtimes.json` are kept.
 - Listings come only from venues' and organizers' own websites and the ticket pages they link to. No news sites or event guides.
 - A film's link goes to the venue's page for that film, then its ticket page, then the venue's calendar.

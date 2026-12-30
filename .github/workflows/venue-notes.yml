@@ -1,6 +1,7 @@
 name: Weekly venue news
 
-# Looks for closures, moves and reopenings on the venues' websites, and opens an issue if there is something new.
+# Looks for closures, moves and reopenings on the venues' websites and updates the venue notes.
+# Needs the ANTHROPIC_API_KEY secret. Without it, new wording is reported as an issue instead.
 on:
   schedule:
     - cron: "17 13 * * 1"   # Mondays, 5:17 am in Seattle in winter, 6:17 am in summer
@@ -12,9 +13,10 @@ on:
 permissions:
   contents: write
   issues: write
+  pages: write
 
 concurrency:
-  group: venue-notes
+  group: film-links
 
 jobs:
   check:
@@ -30,18 +32,27 @@ jobs:
       - name: Install
         run: pip install -q "requests<3" "playwright<2" && playwright install --with-deps chromium
       - name: Read the venues' pages
+        id: read
         run: python scripts/venue_notes.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Open an issue if there is news
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -f issue.md ]; then gh issue create --title "$(cat issue-title.txt)" --body-file issue.md; else echo "Nothing new"; fi
-      - name: Remember what was reported
+      - name: Save
+        # Notes are saved even if the step above then stopped because several venues could not be read.
+        if: ${{ !cancelled() && steps.read.outcome != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git add scripts/venue_news_seen.json
+          [ -f change.txt ] || echo "Weekly venue news check" > change.txt
+          git add showtimes.json scripts/venue_news_seen.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Weekly venue news check"
+          git commit -F change.txt
           git pull --rebase origin main
           git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "GitHub Pages is not on yet"
