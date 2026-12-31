@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-30",
+ "worked": true,
+ "failed_in_a_row": 0,
+ "problem": "",
+ "model": "claude-sonnet-5-6",
+ "tokens_read": 27606,
+ "tokens_written": 1087,
+ "decisions": {
+  "Egyptian": "keep",
+  "Beacon": "keep",
+  "Central Cinema": "keep",
+  "SIFF": "keep",
+  "NW Film Forum": "keep",
+  "Grand Illusion": "keep",
+  "Tasveer": "keep",
+  "Majestic Bay": "keep",
+  "Clock-Out Lounge": "keep",
+  "Quality Flea Center": "keep"
+ }
+}
