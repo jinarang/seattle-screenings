@@ -41,6 +41,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -f issue.md ]; then gh issue create --title "$(cat issue-title.txt)" --body-file issue.md; else echo "Nothing new"; fi
+      - name: Say so once if Claude cannot be asked, and take it back when it works again
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: "Venue notes: the Claude key or credit needs renewing"
+        run: |
+          OPEN=$(gh issue list --state open --limit 200 --json number,title --jq '.[] | select(.title == env.TITLE) | .number')
+          if [ -f ai-problem.md ] && [ -z "$OPEN" ]; then gh issue create --title "$TITLE" --body-file ai-problem.md; fi
+          if [ -f ai-ok.txt ]; then for n in $OPEN; do gh issue close "$n" --comment "Claude is answering again, so the venue notes update by themselves again."; done; fi
       - name: Save
         # Notes are saved even if the step above then stopped because several venues could not be read.
         if: ${{ !cancelled() && steps.read.outcome != 'skipped' }}
@@ -49,6 +57,7 @@ jobs:
         run: |
           [ -f change.txt ] || echo "Weekly venue news check" > change.txt
           git add showtimes.json scripts/venue_news_seen.json
+          if [ -f scripts/venue_notes_last.json ]; then git add scripts/venue_notes_last.json; fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

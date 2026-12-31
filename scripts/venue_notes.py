@@ -4,6 +4,9 @@ Runs on GitHub (.github/workflows/venue-notes.yml).
 - With an ANTHROPIC_API_KEY secret: Claude reads each venue's pages and may change that venue's "note" in
   showtimes.json, but only when it quotes a sentence that really is on the page. change.txt, which becomes the
   commit message, records each change with that sentence.
+- If the key has expired, the credit has run out or the service is down: notes stay as they are, the check below
+  runs instead, and ai-problem.md says what to renew. The workflow opens that as one issue, not one a week, and
+  closes it by itself once Claude answers again. venue_notes_last.json holds the result of the latest run.
 - Without the key: nothing is changed. New sentences that look like news go into issue.md, which the workflow
   opens as an issue. Sentences already reported are remembered in venue_news_seen.json.
 """
@@ -42,6 +45,56 @@ NOT = re.compile(r"closed[- ]caption", re.I)
 FILE = "scripts/venue_news_seen.json"
 KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
 MODEL = "claude-sonnet-5-6"
+LAST = "scripts/venue_notes_last.json"
+API = "https://api.anthropic.com/v1/"
+HEAD = {"x-api-key": KEY, "anthropic-version": "2023-06-01"}
+
+
+class Unavailable(Exception):
+    """Claude cannot be asked. "kind" is key, credit, model or other."""
+
+    def __init__(self, kind, detail):
+        super().__init__(detail)
+        self.kind = kind
+
+
+def why(r):
+    """Turn an error answer into an Unavailable."""
+    try:
+        e = r.json()["error"]
+        kind, text = e.get("type", ""), str(e.get("message", ""))
+    except Exception:
+        kind, text = "", ""
+    detail = f"{r.status_code} {kind}: {text[:200]}".replace(KEY, "(key)")
+    if r.status_code == 402 or "billing" in kind or re.search(r"credit balance|usage limit|spend(ing)? limit|billing", text, re.I) or r.status_code == 429 and "retry-after" not in r.headers:
+        return Unavailable("credit", detail)
+    if r.status_code in (401, 403):
+        return Unavailable("key", detail)
+    if r.status_code == 404:
+        return Unavailable("model", detail)
+    return Unavailable("other", detail)
+
+
+def newest_sonnet():
+    """For the day the model above is retired: the newest Sonnet this key can use (the list is newest first)."""
+    try:
+        r = requests.get(API + "models?limit=100", headers=HEAD, timeout=60)
+        return next((m["id"] for m in r.json()["data"] if "sonnet" in m["id"]), None)
+    except Exception:
+        return None
+
+
+HELP = {
+    "key": ("the Claude API key was refused. It has probably expired.",
+            "1. Make a new key at [platform.claude.com](https://platform.claude.com/settings/keys).\n"
+            "2. On GitHub, open [the repository's secrets](../settings/secrets/actions), edit `ANTHROPIC_API_KEY` and paste the new key.\n   Never paste it into this issue: it is public."),
+    "credit": ("the Claude API credit has run out, or a spending limit was reached.",
+               "Add credit, or check the limit, on the [Billing page](https://platform.claude.com/settings/billing)."),
+    "model": ("the Claude model this uses has been retired, and no replacement was found.",
+              "Change `MODEL` near the top of `scripts/venue_notes.py`, or paste this into a chat with Claude."),
+    "other": ("Claude has not answered for three weeks in a row.",
+              "Check [status.claude.com](https://status.claude.com). If all is well there, paste this into a chat with Claude."),
+}
 
 RULES = """You keep one short note about a movie venue up to date on a website that lists film screenings in Seattle.
 You get the current note, today's date and the text of the venue's own web pages. Decide whether the note is still true.
@@ -63,22 +116,40 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["action"
 
 
 def ask(venue, note, pages):
+    global MODEL
     body = "\n\n".join(f"<page url={u!r}>\n{t[:15000]}\n</page>" for u, t in pages.items())
     q = f"Venue: {venue}\nToday: {TODAY:%A, %B} {TODAY.day}, {TODAY.year}\nCurrent note: {note or '(none)'}\n\n{body}"
+    r = None
     for attempt in range(4):
-        r = requests.post("https://api.anthropic.com/v1/messages", timeout=120,
-                          headers={"x-api-key": KEY, "anthropic-version": "2023-06-01"},
-                          json={"model": MODEL, "max_tokens": 4000, "system": RULES, "messages": [{"role": "user", "content": q}],
-                                "output_config": {"format": {"type": "json_schema", "schema": SCHEMA}}})
-        if r.status_code not in (429, 500, 502, 503, 529):
-            break
+        try:
+            r = requests.post(API + "messages", timeout=120, headers=HEAD,
+                              json={"model": MODEL, "max_tokens": 4000, "system": RULES, "messages": [{"role": "user", "content": q}],
+                                    "output_config": {"format": {"type": "json_schema", "schema": SCHEMA}}})
+        except requests.RequestException as e:
+            r = None
+            if attempt == 3:
+                raise Unavailable("other", type(e).__name__)
+        if r is not None:
+            if r.ok:
+                break
+            if r.status_code == 404 and attempt == 0:
+                new = newest_sonnet()
+                if new and new != MODEL:
+                    print(f"{MODEL} is gone, using {new}")
+                    MODEL = new
+                    continue
+            if r.status_code < 500 and r.status_code != 429:
+                raise why(r)
         time.sleep(15 * (attempt + 1))
     if not r.ok:
-        raise SystemExit(f"The AI service answered {r.status_code}: {r.text[:300]}")
-    j = r.json()
-    if j.get("stop_reason") != "end_turn":
-        return {"action": "keep", "note": "", "evidence": ""}, j["usage"]
-    return json.loads(next(b["text"] for b in j["content"] if b["type"] == "text")), j["usage"]
+        raise why(r)
+    try:
+        j = r.json()
+        if j["stop_reason"] != "end_turn":
+            return {"action": "keep", "note": "", "evidence": ""}, j["usage"]
+        return json.loads(next(b["text"] for b in j["content"] if b["type"] == "text")), j["usage"]
+    except (KeyError, ValueError, StopIteration) as e:
+        raise Unavailable("other", f"unreadable answer ({type(e).__name__})")
 
 
 def approved(a, note, pages):
@@ -147,8 +218,7 @@ def main():
                 print(url, len(found))
                 time.sleep(2)
         b.close()
-    if KEY:
-        return update(data, texts)
+    asked = KEY and update(data, texts)
     cutoff = str(TODAY - dt.timedelta(days=180))
     seen = {t: {s: d for s, d in v.items() if d >= cutoff} for t, v in seen.items()}
     with open(FILE, "w", encoding="utf-8") as f:
@@ -157,9 +227,12 @@ def main():
         print("Not read:", *unread, sep="\n  ")
     # A page that fails now and then is normal, so say so only when a venue had no readable page at all.
     lost = [tid for tid, urls in PAGES.items() if all(any(x.startswith(u + " (") for x in unread) for u in urls)]
+    if asked:                           # Claude has dealt with any news; only venues nobody could read are left
+        news = {}
+        lost = lost if len(lost) >= 3 else []
     if not news and not lost:
         return
-    out = ["@jinarang, the weekly check found new wording on these venues' websites. Does a venue note on the About tab need changing?", ""]
+    out = ["@jinarang, the weekly check has something about these venues. Does a venue note on the Venues tab need changing?", ""]
     for tid, items in news.items():
         out += [f"### {theaters[tid]['name']}", f"Note now: {theaters[tid].get('note') or '(none)'}", ""]
         for s, url in items:
@@ -176,25 +249,49 @@ def main():
 
 
 def update(data, texts):
-    changes, used = [], [0, 0]
+    """Ask Claude about each venue. True if it answered for all of them."""
+    changes, used, result, trouble = [], [0, 0], {}, None
     for tid, pages in texts.items():
         t = data["theaters"][tid]
         note = t.get("note") or ""
-        a, u = ask(t["name"], note, pages)
+        try:
+            a, u = ask(t["name"], note, pages)
+        except Unavailable as e:
+            trouble = e
+            break
         used = [used[0] + u["input_tokens"], used[1] + u["output_tokens"]]
-        print(t["name"], "->", a["action"])
         new = approved(a, note, pages)
+        result[t["name"]] = a["action"] if new is not None or a["action"] == "keep" else a["action"] + ", but not applied"
+        print(t["name"], "->", result[t["name"]])
         if new is not None:
             t["note"] = new
             changes.append(f"{t['name']}\n  was: {note or '(none)'}\n  now: {new or '(none)'}\n  the venue says: {re.sub(r'[@`]', '', a['evidence'])[:300]}")
-    print(f"{used[0]} tokens read, {used[1]} written")
     if changes:
         write(data, "showtimes.json")
         with open("change.txt", "w", encoding="utf-8") as f:
             f.write("Update venue notes\n\n" + "\n\n".join(changes) + "\n")
-    lost = [t["name"] for k, t in data["theaters"].items() if k not in texts]
-    if len(lost) >= 3:
-        raise SystemExit("Could not read: " + ", ".join(lost))
+    fails = 0
+    if trouble:
+        try:
+            with open(LAST, encoding="utf-8") as f:
+                fails = json.load(f).get("failed_in_a_row", 0)
+        except (OSError, ValueError):
+            pass
+        fails += 1
+        print("Claude could not be asked:", trouble)
+        if trouble.kind != "other" or fails >= 3:       # a passing outage is not worth a message
+            what, fix = HELP[trouble.kind]
+            with open("ai-problem.md", "w", encoding="utf-8") as f:
+                f.write(f"@jinarang, {what}\n\nThe site and its daily listings are fine. The venue notes stay as they are, "
+                        f"and until this is fixed any news from the venues is reported here as an issue instead.\n\n**To fix it**\n\n{fix}\n\n"
+                        "This issue closes by itself after the next Monday check that works. To try right away, open "
+                        "[Weekly venue news](../actions/workflows/venue-notes.yml) and choose Run workflow.\n")
+    else:
+        open("ai-ok.txt", "w").close()
+    with open(LAST, "w", encoding="utf-8") as f:
+        json.dump({"date": str(TODAY), "worked": not trouble, "failed_in_a_row": fails, "problem": trouble.kind if trouble else "",
+                   "model": MODEL, "tokens_read": used[0], "tokens_written": used[1], "decisions": result}, f, ensure_ascii=False, indent=1)
+    return not trouble
 
 
 if __name__ == "__main__":
