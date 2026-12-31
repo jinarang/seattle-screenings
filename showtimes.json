@@ -1,14 +1,14 @@
-{"updated":"2026-12-31T05:49:54Z","launched":"2026-12-28","theaters":{
-"eg":{"name":"Egyptian","address":"Capitol Hill, 805 E Pine St","url":"https://www.wflmseattle.com/coming-soon","checked":"2026-12-30","note":"Reopened December 4, 2026, run by WFLM."},
-"be":{"name":"Beacon","address":"Columbia City, 4405 Rainier Ave S","url":"https://thebeacon.film/calendar","checked":"2026-12-30","note":""},
-"ce":{"name":"Central Cinema","address":"Central District, 1411 21st Ave","url":"https://central-cinema.com/calendar/","checked":"2026-12-30","note":"Dinner service at your seat."},
-"si":{"name":"SIFF","address":"Uptown, 511 Queen Anne Ave N; Downtown, 2100 4th Ave; Film Center, 167 Republican St","url":"https://www.siff.net/calendar","checked":"2026-12-30","note":""},
-"nw":{"name":"NW Film Forum","address":"Capitol Hill, 1515 12th Ave","url":"https://nwfilmforum.org/calendar/","checked":"2026-12-30","note":"On winter break until January 4."},
-"gi":{"name":"Grand Illusion","address":"U District, 4329 University Way NE","url":"https://grandillusioncinema.org/","checked":"2026-12-30","note":"Moving into the old Varsity Theatre, due to open in January."},
-"ta":{"name":"Tasveer","address":"Columbia City, 4812 Rainier Ave S","url":"https://filmcenter.tasveer.org/showtimes/","checked":"2026-12-30","note":"In the former Ark Lodge."},
-"mb":{"name":"Majestic Bay","address":"Ballard, 2044 NW Market St","url":"https://www.majesticbay.com/special-screenings/","checked":"2026-12-30","note":"Only Retro Nights and special events are listed here; it also shows new releases."},
-"co":{"name":"Clock-Out Lounge","address":"Beacon Hill, 4864 Beacon Ave S","url":"https://clockoutlounge.com/tm_genre/film-film/","checked":"2026-12-30","note":"A bar and music venue with free movie nights on some Tuesdays. 21+."},
-"qf":{"name":"Quality Flea Center","address":"Capitol Hill, 416 15th Ave E","url":"https://qualityfleacenter.com/calendar","checked":"2026-12-30","note":"A market and event hall that shows films now and then."}
+{"updated":"2026-12-31T16:31:44Z","launched":"2026-12-28","theaters":{
+"eg":{"name":"Egyptian","address":"Capitol Hill, 805 E Pine St","url":"https://www.wflmseattle.com/coming-soon","checked":"2026-12-31","note":"Reopened December 4, 2026, run by WFLM."},
+"be":{"name":"Beacon","address":"Columbia City, 4405 Rainier Ave S","url":"https://thebeacon.film/calendar","checked":"2026-12-31","note":""},
+"ce":{"name":"Central Cinema","address":"Central District, 1411 21st Ave","url":"https://central-cinema.com/calendar/","checked":"2026-12-31","note":"Dinner service at your seat."},
+"si":{"name":"SIFF","address":"Uptown, 511 Queen Anne Ave N; Downtown, 2100 4th Ave; Film Center, 167 Republican St","url":"https://www.siff.net/calendar","checked":"2026-12-31","note":""},
+"nw":{"name":"NW Film Forum","address":"Capitol Hill, 1515 12th Ave","url":"https://nwfilmforum.org/calendar/","checked":"2026-12-31","note":"On winter break until January 4."},
+"gi":{"name":"Grand Illusion","address":"U District, 4329 University Way NE","url":"https://grandillusioncinema.org/","checked":"2026-12-31","note":"Moving into the old Varsity Theatre, due to open in January."},
+"ta":{"name":"Tasveer","address":"Columbia City, 4812 Rainier Ave S","url":"https://filmcenter.tasveer.org/showtimes/","checked":"2026-12-31","note":"In the former Ark Lodge."},
+"mb":{"name":"Majestic Bay","address":"Ballard, 2044 NW Market St","url":"https://www.majesticbay.com/special-screenings/","checked":"2026-12-31","note":"Only Retro Nights and special events are listed here; it also shows new releases."},
+"co":{"name":"Clock-Out Lounge","address":"Beacon Hill, 4864 Beacon Ave S","url":"https://clockoutlounge.com/tm_genre/film-film/","checked":"2026-12-31","note":"A bar and music venue with free movie nights on some Tuesdays. 21+."},
+"qf":{"name":"Quality Flea Center","address":"Capitol Hill, 416 15th Ave E","url":"https://qualityfleacenter.com/calendar","checked":"2026-12-31","note":"A market and event hall that shows films now and then."}
 },"screenings":[
 {"date":"2026-12-29","theater":"be","title":"The Apartment","times":["16:30"],"url":"https://thebeacon.film/calendar/movie/the-apartment","added":"2026-12-28","year":1960},
 {"date":"2026-12-29","theater":"be","title":"Ordet","times":["19:30"],"url":"https://thebeacon.film/calendar/movie/ordet","added":"2026-12-28","year":1955},
@@ -214,6 +214,10 @@
 {"date":"2027-01-13","theater":"mb","title":"Best in Show","times":["19:00"],"url":"https://www.majesticbay.com/special-screenings/","added":"2026-12-28","year":2000,"note":"Retro Night"},
 {"date":"2027-01-13","theater":"nw","title":"2026 Sundance Film Festival Short Film Tour","times":["19:00"],"url":"https://nwfilmforum.org/films/2026-sundance-film-festival-short-film-tour/","added":"2026-12-28"},
 {"date":"2027-01-13","theater":"nw","title":"D.E.B.S.","times":["19:30"],"url":"https://nwfilmforum.org/films/debs/","added":"2026-12-28","year":2004},
+{"date":"2027-01-13","theater":"si","title":"Artificial","times":["16:00","19:00"],"url":"https://www.siff.net/cinema/in-theaters/artificial","added":"2026-12-28","year":2026,"new":true,"place":"SIFF Cinema Uptown"},
+{"date":"2027-01-13","theater":"si","title":"The Debut","times":["16:15","19:20"],"url":"https://www.siff.net/cinema/in-theaters/the-debut","added":"2026-12-28","year":2026,"new":true,"place":"SIFF Cinema Uptown"},
+{"date":"2027-01-13","theater":"si","title":"Werwulf","times":["16:30","19:40"],"url":"https://www.siff.net/cinema/in-theaters/werwulf","added":"2026-12-28","year":2026,"new":true,"place":"SIFF Cinema Uptown"},
+{"date":"2027-01-13","theater":"si","title":"The Friend’s House Is Here","times":["16:45","19:30"],"url":"https://www.siff.net/cinema/in-theaters/the-friends-house-is-here-yr","added":"2026-12-28","year":2026,"new":true,"place":"SIFF Film Center"},
 {"date":"2027-01-14","theater":"be","title":"Little Murders","times":["16:30"],"url":"https://thebeacon.film/calendar/movie/little-murders","added":"2026-12-28","year":1971},
 {"date":"2027-01-14","theater":"be","title":"?????? Cinema (secret film)","times":["19:30"],"url":"https://thebeacon.film/calendar/movie/blindfold","added":"2026-12-28","note":"Free"},
 {"date":"2027-01-14","theater":"ce","title":"Cartoon Happy Hour","times":["17:00"],"url":"https://central-cinema.com/movie/cartoon-happy-hour/","added":"2026-12-28"},
