@@ -49,7 +49,7 @@ h3.dt{margin:22px 0 8px}
 .ven{font-weight:500;margin:0}
 .ex{display:flex;flex-wrap:wrap;gap:0 14px;margin:0;font-size:14px;color:var(--mut)}.ex a{position:relative;z-index:1;color:var(--ink);padding:5px 6px;margin:-5px -6px}
 .tm{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 6px;padding-block:6px}
-.tm span{min-width:76px;text-align:center;white-space:nowrap;border:1px solid var(--mut);padding:4px 8px;font-weight:600;font-variant-numeric:tabular-nums}.tm .gone{color:var(--mut);border-style:dashed;text-decoration:line-through}.tm em{font-style:normal;font-size:14px;color:var(--mut);text-align:right}
+.tm span{min-width:76px;text-align:center;white-space:nowrap;border:1px solid var(--mut);padding:4px 8px;font-weight:600;font-variant-numeric:tabular-nums}.tm .gone{opacity:.5}.tm em{font-style:normal;font-size:14px;color:var(--mut);text-align:right}
 .ch{width:16px;height:16px;fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 details{margin-top:8px}summary{width:fit-content;min-height:40px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline 1px;text-underline-offset:4px}summary::after{content:"+";margin-left:8px;font-size:18px}[open]>summary::after{content:"–"}[open]>summary{margin-bottom:6px}
 
@@ -113,11 +113,12 @@ button,input,select{font-family:Jost,Futura,"Century Gothic",sans-serif;border-c
 @media(max-width:760px){:root[data-theme=night] .art h1{font-size:clamp(18px,6.2vw,27px)}:root[data-theme=deco] .art h1{font-size:clamp(19px,6.8vw,30px)}:root[data-theme=deco] .art>svg.dp{width:min(100% - 28px,340px);margin-inline:auto}}
 @media(min-width:440px) and (max-width:760px){.art>svg.sea{inset:auto 26px 0 auto;width:346px;height:89px;overflow:visible}}
 #ab{position:relative;display:inline-flex;align-items:center;min-height:0;margin:6px 0 0;padding:6px 0;border:0;background:none;color:var(--title);font-size:14px;font-weight:600;line-height:1.2;text-decoration:underline 1px;text-underline-offset:4px;cursor:pointer}#ab::after{content:"+";margin-left:7px;font-size:17px;line-height:1}#ab[aria-expanded=true]::after{content:"–"}
-#about{padding-top:16px}#about[hidden]{display:none}#about p{max-width:68ch;margin:0 0 8px}
+header.w{position:relative}#about{position:absolute;z-index:20;width:min(430px,100% - 28px);padding:14px 46px 8px 16px;background:var(--bg);color:var(--ink);border:1px solid var(--star);box-shadow:0 10px 30px #000a;font-size:15px;line-height:1.45;text-align:left}#about[hidden]{display:none}#about p{margin:0 0 8px}
+#ax{position:absolute;top:2px;right:2px;width:40px;height:40px;min-height:0;padding:0;border:0;background:none;color:var(--ink);font-size:16px;cursor:pointer}
 :root[data-theme=deco] #ab{color:var(--hd);margin-top:3px}
 @media(min-width:1001px){:root[data-theme=deco] .art{padding-top:20px}:root[data-theme=deco] .art h1{font-size:46px}}
 @media(min-width:761px) and (max-width:1000px){:root[data-theme=deco] .art{padding-top:2.3vw}:root[data-theme=deco] #ab{margin-top:0;padding:4px 0;font-size:13px}}
-@media(max-width:760px){#ab{margin-top:0;font-size:13px}:root[data-theme=night] .art{min-height:122px}:root[data-theme=deco] .art{min-height:142px}:root[data-theme=deco] #ab{margin-top:0;padding:5px 0}#about{padding-top:12px}}
+@media(max-width:760px){#ab{margin-top:0;font-size:13px}:root[data-theme=night] .art{min-height:122px}:root[data-theme=deco] .art{min-height:142px}:root[data-theme=deco] #ab{margin-top:0;padding:5px 0}}
 .fine{margin:0;font-size:12.5px;line-height:1.5;color:var(--mut);max-width:88ch}
 </style>
 <script>try{const t=localStorage.getItem('look');if(t==='night'||t==='deco')document.documentElement.dataset.theme=t}catch{}</script>
@@ -142,8 +143,8 @@ button,input,select{font-family:Jost,Futura,"Century Gothic",sans-serif;border-c
 <button id="ab" type="button" aria-expanded="false" aria-controls="about">About</button>
 <button id="th" type="button"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path d="M13 3a10 10 0 1 0 0 20c1.800 0 2.300-1.200 1.700-2.500-.8-1.800.2-3.500 2.300-3.500h2.500c2 0 3.500-1.500 3.500-4C23 7 18.500 3 13 3z"/><circle cx="8" cy="13" r="1.700"/><circle cx="10.500" cy="8.500" r="1.700"/><circle cx="15.500" cy="8" r="1.700"/><circle cx="19" cy="11.500" r="1.500"/></svg></button>
 </div><span class="st" style="top:4px;left:60px;rotate:-8deg"></span><span class="st" style="top:4px;right:64px;rotate:6deg"></span></div>
-<nav aria-label="Sections"><a href="#today">Today &amp; tomorrow</a><a href="#calendar">Calendar</a><a href="#films">Find<span> a film</span></a><a href="#venues">Venues</a></nav></header>
-<div class="w" id="about" hidden><p>This website lists repertory and independent film screenings from about a dozen venues in Seattle (see the <a href="#venues">Venues tab</a>). Listings are refreshed daily.</p><p>Note: Major chains like AMC and Regal aren’t covered, but they may have repertory screenings too.</p></div>
+<nav aria-label="Sections"><a href="#today">Today &amp; tomorrow</a><a href="#calendar">Calendar</a><a href="#films">Find<span> a film</span></a><a href="#venues">Venues</a></nav>
+<div id="about" hidden><button id="ax" type="button" aria-label="Close">✕</button><p>This website lists repertory and independent film screenings from about a dozen venues in Seattle (see the <a href="#venues">Venues tab</a>). Listings are refreshed daily.</p><p>Note: Major chains like AMC and Regal aren’t covered, but they may have repertory screenings too.</p></div></header>
 
 <main class="w" id="m"><p>Loading showtimes…</p></main>
 <footer><div class="w"><p class="fine"><span id="upd"></span> Made by Claude Opus 5.6 and Jimmy. <span id="cr"></span></p></div></footer>
@@ -152,8 +153,9 @@ button,input,select{font-family:Jost,Futura,"Century Gothic",sans-serif;border-c
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const safe=u=>/^https:\/\//.test(u||'')?esc(u):'#';
-// Seattle's clock, wherever the reader is
-const P=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+// Seattle's clock, wherever the reader is. It runs an hour behind on purpose: previews run long, so a showing counts
+// as past only an hour after it starts, and midnight films stay under Today until 1 am
+const P=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(Date.now()-36e5)).map(p=>[p.type,p.value]));
 const today=`${P.year}-${P.month}-${P.day}`,clock=`${P.hour}:${P.minute}`;
 const D=s=>new Date(s+'T12:00:00Z'),plus=(s,n)=>new Date(+D(s)+n*864e5).toISOString().slice(0,10);
 const f=(s,o)=>D(s).toLocaleDateString('en-US',{timeZone:'UTC',...o}),tom=plus(today,1);
@@ -166,7 +168,14 @@ const THEMES=[['night','Night ferry'],['deco','Art Deco']],root=document.documen
 const now=()=>Math.max(0,THEMES.findIndex(t=>t[0]===root.dataset.theme)),next=()=>THEMES[(now()+1)%THEMES.length];
 const name=()=>{$('th').title=`Change theme to ${next()[1]}`;$('th').setAttribute('aria-label',$('th').title)};
 $('th').onclick=()=>{root.dataset.theme=next()[0];try{localStorage.setItem('look',root.dataset.theme)}catch{}name()};name();
-$('ab').onclick=()=>{const o=$('about').hidden;$('about').hidden=!o;$('ab').setAttribute('aria-expanded',o)};
+// About: a small box right under its link. The link, the ✕, Escape or a click anywhere else closes it
+const about=o=>{const b=$('about'),a=$('ab');b.hidden=!o;a.setAttribute('aria-expanded',o);if(!o)return;
+ const h=b.parentElement.getBoundingClientRect(),l=a.getBoundingClientRect(),w=b.offsetWidth,x=(root.dataset.theme==='deco'?l.left+l.width/2-w/2:l.left-14)-h.left,g=innerWidth>760?24:14;
+ b.style.left=Math.max(g,Math.min(x,h.width-w-g))+'px';b.style.top=l.bottom-h.top+4+'px'};
+$('ab').onclick=()=>about($('about').hidden);$('ax').onclick=()=>{about(false);$('ab').focus()};
+document.addEventListener('click',e=>{if(!$('about').hidden&&(!e.target.closest('#about,#ab')||e.target.closest('#about a')))about(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('about').hidden){about(false);$('ab').focus()}});
+addEventListener('resize',()=>about(!$('about').hidden));
 const row=(e,pic)=>{const x=F[e.title]||{},P=pic&&J.pics,y=x.year||e.year;
  const more=(y&&!e.title.includes(y)?`<span>${esc(y)}</span>`:'')+(x.imdb?`<a href="https://www.imdb.com/title/${esc(x.imdb)}/">IMDb</a>`:'')+(x.rt?`<a href="https://www.rottentomatoes.com/${esc(x.rt)}" aria-label="Rotten Tomatoes">RT</a>`:'')+(e.note?`<span>${esc(e.note)}</span>`:'');
  return`<li class="row${P?'':' np'}">${P?`<div class="pin">${x.poster?`<img src="${safe(x.poster)}" alt="" loading="lazy" data-l="${esc(e.title[0])}">`:`<i aria-hidden="true">${esc(e.title.replace(/^(The|A) /,'')[0])}</i>`}</div>`:''}
@@ -225,7 +234,7 @@ const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u+' '+r.s
 Promise.all([get('showtimes.json'),get('films.json').catch(()=>({}))]).then(([j,x])=>{
  J=j;F=x;J.pics=Object.values(x).some(v=>v.poster);const n={},key=e=>e.theater+e.title.toLowerCase();
  for(const e of j.screenings)(n[key(e)]??=new Set).add(e.date);
- S=j.screenings.map(e=>({...e,times:e.times||[],dates:n[key(e)].size})).filter(e=>e.date>today||e.date===today&&(!e.times.length||e.times.some(t=>t>clock))).sort((a,b)=>a.date.localeCompare(b.date)||(a.times[0]||'99').localeCompare(b.times[0]||'99'));
+ S=j.screenings.map(e=>({...e,times:e.times||[],dates:n[key(e)].size})).filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||(a.times[0]||'99').localeCompare(b.times[0]||'99'));
  pick=S.find(e=>!e.new)?.date||today;month=pick.slice(0,7);
  const u=new Date(j.updated);
  $('upd').textContent=`Last updated ${u.toLocaleString('en-US',{timeZone:'America/Los_Angeles',weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}. ${Date.now()-u>144e6?'That is later than usual, so check':'Showtimes can change, so check'} with the venue before you go.`;

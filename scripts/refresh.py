@@ -499,6 +499,16 @@ def merge(tid, rows, stored):
             e["opens"] = True
         out.append(e)
 
+    # Venues take a showing off their pages once it starts. Keep today's, so that late buyers still find it.
+    begun = f"{NOW:%H:%M}"
+    for old in (e for e in future if e["date"] == today):
+        times = [t for t in old["times"] if t <= begun]
+        now = next((e for e in out if e["date"] == today and e["title"] == old["title"] and e.get("place") == old.get("place")), None)
+        if now:
+            now["times"] = sorted({*now["times"], *times})
+        elif times:
+            out.append({**old, "times": times})
+
     # Beyond the last day this venue's pages reach, keep what was found before.
     last = max((e["date"] for e in out), default=today)
     if tid in ("si", "eg", "ta", "ce"):
