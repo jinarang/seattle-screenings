@@ -3,7 +3,9 @@ name: Daily refresh
 # Reads every venue's website each morning and updates the site. Runs on GitHub's own servers.
 on:
   schedule:
-    # Early, because GitHub can start scheduled jobs hours late when it is busy.
+    # Twice, because GitHub has been starting scheduled jobs about 8 hours late. That puts one run just after
+    # midnight and one in the morning; if they start on time instead, the second one is the one after midnight.
+    - cron: "17 0 * * *"   # 4:17 pm in Seattle in winter, 5:17 pm in summer
     - cron: "17 8 * * *"   # 12:17 am in Seattle in winter, 1:17 am in summer
   workflow_dispatch:
   push:

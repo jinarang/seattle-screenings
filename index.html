@@ -42,6 +42,7 @@ h3.dt{margin:22px 0 8px}
 .row{position:relative;display:grid;grid-template-columns:48px minmax(0,1.7fr) minmax(0,1fr) 164px 16px;gap:0 16px;align-items:center;background:var(--card);padding:0 14px 0 0;min-height:60px}
 .row.np{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) 164px 16px;padding-left:14px;min-height:52px}
 .row:hover{background:var(--hover)}
+.row.more{min-height:46px;margin-top:-1px}.ven .go{color:inherit}
 .pin img,.pin i{display:grid;place-items:center;width:48px;height:72px;object-fit:cover;background:var(--navy);color:var(--yel);font:800 20px Archivo,sans-serif}
 .t{padding-block:6px}.t h3{display:flex;align-items:center;gap:8px;overflow-wrap:break-word}
 .go{text-decoration:none}.go::after{content:"";position:absolute;inset:0}.row:hover .go{text-decoration:underline 2px;text-underline-offset:3px}
@@ -72,7 +73,7 @@ footer{border-top:1px solid var(--staple);padding-block:14px 28px;font-size:14px
 @media(max-width:760px){
 .w{padding-inline:14px}.pos{padding:6px 6px 0;margin-top:10px}.pos .st{display:none}.art{padding:14px 12px 0;min-height:116px}.art>svg{inset:auto 0 0;height:84px}.art h1{font-size:clamp(18px,6.2vw,34px);max-width:none;white-space:nowrap}.mo{transform:translateY(74px)}#th{top:4px;right:4px;background:none}
 nav{flex-wrap:nowrap}nav a{font-size:clamp(13px,4.1vw,16px);padding:11px 3px}nav span{display:none}main{padding-top:18px}
-.row,.row.np{grid-template-columns:52px minmax(0,1.5fr) minmax(0,1fr) 66px;gap:0 9px;padding:6px 8px 6px 6px;min-height:0}.row.np{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) 68px;padding-left:10px}
+.row,.row.np{grid-template-columns:52px minmax(0,1.5fr) minmax(0,1fr) 71px;gap:0 9px;padding:6px 8px 6px 6px;min-height:0}.row.np{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) 71px;padding-left:10px}
 .pin{align-self:start}.pin img,.pin i{width:52px;height:78px}.t{padding:0}.t h3{display:block;line-height:1.2}.ex{gap:0 9px;margin-top:3px}.ven{font-size:14px;line-height:1.25}
 .tm{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:5px;padding:0}.tm span{min-width:0;padding:4px 2px;font-size:14px}.tm em{font-size:13px}h2{font-size:18px}.ch{display:none}
 .cal button{min-height:50px;padding:6px 2px;align-items:center}.cal .tt,.cal small{display:none}.cal em{display:block;font-weight:600}.cal>span{font-size:13px;padding:0;text-align:center}
@@ -80,8 +81,8 @@ nav{flex-wrap:nowrap}nav a{font-size:clamp(13px,4.1vw,16px);padding:11px 3px}nav
 }
 @media(min-width:961px){.art{min-height:170px;padding-top:20px}.art>svg{inset:auto 56px 0 auto;width:660px;height:170px;overflow:visible}.art h1{font-size:40px}.art p{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:380px){.row{grid-template-columns:48px minmax(0,1.75fr) minmax(0,1fr) 60px;gap:0 7px}.row.np{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) 62px}.pin img,.pin i{width:48px;height:72px}.t h3{font-size:15px}.ex{gap:0 7px;font-size:13px}.ven,.tm span{font-size:13px}}
-@media(max-width:345px){.row{grid-template-columns:48px minmax(0,1fr) 62px}.row.np{grid-template-columns:minmax(0,1fr) 64px}.row .ven{grid-column:2;grid-row:2;margin-top:3px}.np .ven{grid-column:1}.pin{grid-row:1/3}.tm{grid-column:3;grid-row:1/3}.np .tm{grid-column:2}}
+@media(max-width:380px){.row{grid-template-columns:48px minmax(0,1.75fr) minmax(0,1fr) 65px;gap:0 7px}.row.np{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) 65px}.pin img,.pin i{width:48px;height:72px}.t h3{font-size:15px}.ex{gap:0 7px;font-size:13px}.ven,.tm span{font-size:13px}}
+@media(max-width:345px){.row{grid-template-columns:48px minmax(0,1fr) 65px}.row.np{grid-template-columns:minmax(0,1fr) 65px}.row .ven{grid-column:2;grid-row:2;margin-top:3px}.np .ven{grid-column:1}.pin{grid-row:1/3}.tm{grid-column:3;grid-row:1/3}.np .tm{grid-column:2}}
 
 :root[data-theme=deco]{--bg:#151515;--ink:#f1ebdd;--mut:#a89e8d;--card:#1f1e1c;--hover:#2d2b27;--star:#e0b75f;--ink2:#1d1b17;--navy:#151515;--paper:#1f1e1c;--staple:#34312c;--art:#1d1b17;--g1:#c6a15b;--g3:#373124;--g4:#6b6256;--g5:#50493f;--rule:#7d6a43;--line:#34312c;--ti:#c6a15b;--hd:#c6a15b;--ac:#c6a15b;--act:#151515;--sn1:#fbf8ee;--sn2:#d3cab8;--yel:#c6a15b;
 body{font-family:Jost,Futura,"Century Gothic",sans-serif;font-size:16px}
@@ -95,7 +96,7 @@ nav a[aria-current=page]{color:var(--act);font-weight:600}nav a[aria-current=pag
 h2{font:400 25px/1.2 Limelight,serif;color:var(--hd)}
 .head{gap:14px;flex-wrap:nowrap;margin-bottom:12px}.head::before,.head::after{content:"";flex:1;height:5px;border-block:1px solid var(--rule)}
 h3{font-size:17px;font-weight:600}
-.rows{gap:0}.row+.row{border-top:1px solid var(--line)}
+.rows{gap:0}.row+.row{border-top:1px solid var(--line)}.row+.row.more{border-top:0;margin-top:0}
 .tm span{border:6px solid;border-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" stroke="%237d6a43"><path d="M6.500 .5H23.500A6 6 0 0 0 29.500 6.500V23.500A6 6 0 0 0 23.500 29.500H6.500A6 6 0 0 0 .5 23.500V6.500A6 6 0 0 0 6.500 .5z"/></svg>') 7;padding:0 4px;font-weight:500;color:var(--ink)}
 .pin i{background:var(--art);color:var(--g1);font:400 26px Limelight,serif}.ch{stroke:var(--rule)}.ex a{text-decoration-color:var(--rule)}
 footer{border:0}footer .w{border-top:1px solid var(--rule);padding-top:14px}
@@ -176,19 +177,25 @@ $('ab').onclick=()=>about($('about').hidden);$('ax').onclick=()=>{about(false);$
 document.addEventListener('click',e=>{if(!$('about').hidden&&(!e.target.closest('#about,#ab')||e.target.closest('#about a')))about(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('about').hidden){about(false);$('ab').focus()}});
 addEventListener('resize',()=>about(!$('about').hidden));
-const row=(e,pic)=>{const x=F[e.title]||{},P=pic&&J.pics,y=x.year||e.year;
+const times=e=>`<div class="tm">${e.times.map(t=>`<span class="${gone(e,t)?'gone':''}">${t12(t)}</span>`).join('')||`<em>${e.opens?'Opens, see':'See'} venue for times</em>`}</div>
+<svg class="ch" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>`;
+// more: the same film again that day at another venue, shown under the first without repeating the poster and title
+const row=(e,pic,more0)=>{const x=F[e.title]||{},P=pic&&J.pics,y=x.year||e.year;
  const more=(y&&!e.title.includes(y)?`<span>${esc(y)}</span>`:'')+(x.imdb?`<a href="https://www.imdb.com/title/${esc(x.imdb)}/">IMDb</a>`:'')+(x.rt?`<a href="https://www.rottentomatoes.com/${esc(x.rt)}" aria-label="Rotten Tomatoes">RT</a>`:'')+(e.note?`<span>${esc(e.note)}</span>`:'');
+ if(more0)return`<li class="row more${P?'':' np'}">${P?'<div class="pin"></div>':''}<div class="t">${e.note&&e.note!==more0.note?`<p class="ex"><span>${esc(e.note)}</span></p>`:''}</div>
+<p class="ven"><a class="go" href="${safe(e.url)}" aria-label="${esc(e.title)} at ${esc(place(e))}">${esc(place(e))}</a></p>${times(e)}</li>`;
  return`<li class="row${P?'':' np'}">${P?`<div class="pin">${x.poster?`<img src="${safe(x.poster)}" alt="" loading="lazy" data-l="${esc(e.title[0])}">`:`<i aria-hidden="true">${esc(e.title.replace(/^(The|A) /,'')[0])}</i>`}</div>`:''}
 <div class="t"><h3><a class="go" href="${safe(e.url)}">${esc(e.title)}</a></h3>${more?`<p class="ex">${more}</p>`:''}</div>
 <p class="ven">${esc(place(e))}</p>
-<div class="tm">${e.times.map(t=>`<span class="${gone(e,t)?'gone':''}">${t12(t)}</span>`).join('')||`<em>${e.opens?'Opens, see':'See'} venue for times</em>`}</div>
-<svg class="ch" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></li>`};
-const rows=(L,pic)=>`<ul class="rows">${L.map(e=>row(e,pic)).join('')}</ul>`;
+${times(e)}</li>`};
+const same=e=>plain(e.title);
+// films in order of their first showing; one playing at several venues is listed once, with those venues together
+const rows=(L,pic)=>`<ul class="rows">${[...L.reduce((m,e)=>m.set(same(e),[...m.get(same(e))||[],e]),new Map).values()].map(g=>g.map((e,i)=>row(e,pic,i&&g[0])).join('')).join('')}</ul>`;
 const day=d=>(d===today?'Today, ':d===tom?'Tomorrow, ':'')+f(d,{weekday:'short'})+' '+f(d,{month:'short',day:'numeric'});
 const table=(d,key)=>{const L=S.filter(e=>e.date===d),a=L.filter(e=>!e.new),b=L.filter(e=>e.new);
  return`<section class="day"><div class="head"><h2>${day(d)}</h2></div>
 ${a.length?rows(a,1):b.length?'':'<p>Nothing is listed for this day.</p>'}
-${b.length?`<details><summary>New releases (${b.length})</summary>${rows(b,1)}</details>`:''}</section>`};
+${b.length?`<details><summary>New releases (${new Set(b.map(same)).size})</summary>${rows(b,1)}</details>`:''}</section>`};
 const list=(L,pic)=>[...new Set(L.map(e=>e.date))].map(d=>`<h3 class="dt">${day(d)}</h3>${rows(L.filter(e=>e.date===d),pic)}`).join('');
 const film=e=>e.film||e.title,sortKey=t=>t.toLowerCase().replace(/^(the|a|an) /,''),plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f’']/g,'').toLowerCase();
 const atVenue=e=>!venue||e.theater===venue||(e.also||[]).includes(venue);
