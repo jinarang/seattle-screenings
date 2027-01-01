@@ -1,4 +1,4 @@
-{"updated":"2027-01-01T23:48:27Z","launched":"2026-12-28","theaters":{
+{"updated":"2027-01-01T23:55:44Z","launched":"2026-12-28","theaters":{
 "eg":{"name":"Egyptian","address":"Capitol Hill, 805 E Pine St","url":"https://www.wflmseattle.com/coming-soon","checked":"2027-01-01","note":"Reopened December 4, 2026, run by WFLM."},
 "be":{"name":"Beacon","address":"Columbia City, 4405 Rainier Ave S","url":"https://thebeacon.film/calendar","checked":"2027-01-01","note":""},
 "ce":{"name":"Central Cinema","address":"Central District, 1411 21st Ave","url":"https://central-cinema.com/calendar/","checked":"2027-01-01","note":"Dinner service at your seat."},
@@ -7,7 +7,7 @@
 "gi":{"name":"Grand Illusion","address":"U District, 4329 University Way NE","url":"https://grandillusioncinema.org/","checked":"2027-01-01","note":"Moving into the old Varsity Theatre, due to open in January."},
 "ta":{"name":"Tasveer","address":"Columbia City, 4812 Rainier Ave S","url":"https://filmcenter.tasveer.org/showtimes/","checked":"2027-01-01","note":"In the former Ark Lodge."},
 "mb":{"name":"Majestic Bay","address":"Ballard, 2044 NW Market St","url":"https://www.majesticbay.com/special-screenings/","checked":"2027-01-01","note":"Only Retro Nights and special events are listed here; it also shows new releases."},
-"co":{"name":"Clock-Out Lounge","address":"Beacon Hill, 4864 Beacon Ave S","url":"https://clockoutlounge.com/tm_genre/film-film/","checked":"2026-12-31","note":"A bar and music venue with free movie nights on some Tuesdays. 21+."},
+"co":{"name":"Clock-Out Lounge","address":"Beacon Hill, 4864 Beacon Ave S","url":"https://clockoutlounge.com/tm_genre/film-film/","checked":"2027-01-01","note":"A bar and music venue with free movie nights on some Tuesdays. 21+."},
 "qf":{"name":"Quality Flea Center","address":"Capitol Hill, 416 15th Ave E","url":"https://qualityfleacenter.com/calendar","checked":"2027-01-01","note":"A market and event hall that shows films now and then."}
 },"screenings":[
 {"date":"2026-12-29","theater":"be","title":"The Apartment","times":["16:30"],"url":"https://thebeacon.film/calendar/movie/the-apartment","added":"2026-12-28","year":1960},
@@ -387,6 +387,7 @@
 {"date":"2027-02-16","theater":"gi","title":"Nekromantik and Nekromantik 2","times":["19:00"],"url":"https://grandillusioncinema.org/film/nekromantik-and-nekromantik-2-double-feature/","added":"2026-12-28","note":"Director Jörg Buttgereit in person"},
 {"date":"2027-02-17","theater":"gi","title":"Der Todesking","times":["19:00"],"url":"https://grandillusioncinema.org/film/der-todesking/","added":"2026-12-28","year":1990,"note":"Director Jörg Buttgereit in person"},
 {"date":"2027-02-17","theater":"gi","title":"Schramm","times":["21:30"],"url":"https://grandillusioncinema.org/film/schramm/","added":"2026-12-28","year":1993,"note":"Director Jörg Buttgereit in person"},
+{"date":"2027-02-23","theater":"co","title":"Daisies","times":["19:00"],"url":"https://clockoutlounge.com/tm-event/kevs-free-movie-night-feat-daisies-1966/","added":"2027-01-01","note":"Free, 21+","year":1966},
 {"date":"2027-02-27","theater":"si","title":"NT Live: Hay Fever","times":["14:00"],"url":"https://www.siff.net/programs-and-events/stage-to-screen/nt-live-hay-fever","added":"2026-12-29","place":"SIFF Film Center"},
 {"date":"2027-03-08","theater":"si","title":"SIFF Movie Club: Days of Heaven","times":["18:30"],"url":"https://www.siff.net/programs-and-events/siff-movie-club/days-of-heaven","added":"2026-12-29","film":"Days of Heaven","year":1978,"place":"SIFF Cinema Uptown"},
 {"date":"2027-03-21","theater":"si","title":"Monty Python and the Holy Grail (community screening)","times":["11:00"],"url":"https://www.siff.net/programs-and-events/community-screenings/monty-python-and-the-holy-grail","added":"2026-12-29","film":"Monty Python and the Holy Grail","year":1974,"place":"SIFF Cinema Downtown"},
