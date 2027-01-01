@@ -35,7 +35,7 @@ Future fixes and features for Seattle Screenings. Tick an item when it is done, 
 
 ## Decisions so far
 
-- A film playing at several venues on the same day is listed once, with its venues together. Films are in order of their first showing that day.
+- When a film plays at several venues on the same day, its rows are kept together, one per venue. Films are in order of their first showing that day.
 - Today's films stay listed all day, since previews run long and people buy tickets late. A showtime is dimmed an hour after it starts, and the page moves on to the next day at 1 am.
 - Venue notes are checked every Monday (`.github/workflows/venue-notes.yml`, script `scripts/venue_notes.py`). With the `ANTHROPIC_API_KEY` secret, Claude Sonnet reads the venues' pages and may change a note only if it quotes a sentence that is on the page; each change is a commit with that sentence. Without the secret, new wording is reported as an issue.
 - The venues have their own tab. "About" sits under the title in the banner and opens a small box right under it.

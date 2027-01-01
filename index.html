@@ -42,7 +42,6 @@ h3.dt{margin:22px 0 8px}
 .row{position:relative;display:grid;grid-template-columns:48px minmax(0,1.7fr) minmax(0,1fr) 164px 16px;gap:0 16px;align-items:center;background:var(--card);padding:0 14px 0 0;min-height:60px}
 .row.np{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) 164px 16px;padding-left:14px;min-height:52px}
 .row:hover{background:var(--hover)}
-.row.more{min-height:46px;margin-top:-1px}.ven .go{color:inherit}
 .pin img,.pin i{display:grid;place-items:center;width:48px;height:72px;object-fit:cover;background:var(--navy);color:var(--yel);font:800 20px Archivo,sans-serif}
 .t{padding-block:6px}.t h3{display:flex;align-items:center;gap:8px;overflow-wrap:break-word}
 .go{text-decoration:none}.go::after{content:"";position:absolute;inset:0}.row:hover .go{text-decoration:underline 2px;text-underline-offset:3px}
@@ -96,7 +95,7 @@ nav a[aria-current=page]{color:var(--act);font-weight:600}nav a[aria-current=pag
 h2{font:400 25px/1.2 Limelight,serif;color:var(--hd)}
 .head{gap:14px;flex-wrap:nowrap;margin-bottom:12px}.head::before,.head::after{content:"";flex:1;height:5px;border-block:1px solid var(--rule)}
 h3{font-size:17px;font-weight:600}
-.rows{gap:0}.row+.row{border-top:1px solid var(--line)}.row+.row.more{border-top:0;margin-top:0}
+.rows{gap:0}.row+.row{border-top:1px solid var(--line)}
 .tm span{border:6px solid;border-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" stroke="%237d6a43"><path d="M6.500 .5H23.500A6 6 0 0 0 29.500 6.500V23.500A6 6 0 0 0 23.500 29.500H6.500A6 6 0 0 0 .5 23.500V6.500A6 6 0 0 0 6.500 .5z"/></svg>') 7;padding:0 4px;font-weight:500;color:var(--ink)}
 .pin i{background:var(--art);color:var(--g1);font:400 26px Limelight,serif}.ch{stroke:var(--rule)}.ex a{text-decoration-color:var(--rule)}
 footer{border:0}footer .w{border-top:1px solid var(--rule);padding-top:14px}
@@ -179,23 +178,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('about').hidden)
 addEventListener('resize',()=>about(!$('about').hidden));
 const times=e=>`<div class="tm">${e.times.map(t=>`<span class="${gone(e,t)?'gone':''}">${t12(t)}</span>`).join('')||`<em>${e.opens?'Opens, see':'See'} venue for times</em>`}</div>
 <svg class="ch" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>`;
-// more: the same film again that day at another venue, shown under the first without repeating the poster and title
-const row=(e,pic,more0)=>{const x=F[e.title]||{},P=pic&&J.pics,y=x.year||e.year;
+const row=(e,pic)=>{const x=F[e.title]||{},P=pic&&J.pics,y=x.year||e.year;
  const more=(y&&!e.title.includes(y)?`<span>${esc(y)}</span>`:'')+(x.imdb?`<a href="https://www.imdb.com/title/${esc(x.imdb)}/">IMDb</a>`:'')+(x.rt?`<a href="https://www.rottentomatoes.com/${esc(x.rt)}" aria-label="Rotten Tomatoes">RT</a>`:'')+(e.note?`<span>${esc(e.note)}</span>`:'');
- if(more0)return`<li class="row more${P?'':' np'}">${P?'<div class="pin"></div>':''}<div class="t">${e.note&&e.note!==more0.note?`<p class="ex"><span>${esc(e.note)}</span></p>`:''}</div>
-<p class="ven"><a class="go" href="${safe(e.url)}" aria-label="${esc(e.title)} at ${esc(place(e))}">${esc(place(e))}</a></p>${times(e)}</li>`;
  return`<li class="row${P?'':' np'}">${P?`<div class="pin">${x.poster?`<img src="${safe(x.poster)}" alt="" loading="lazy" data-l="${esc(e.title[0])}">`:`<i aria-hidden="true">${esc(e.title.replace(/^(The|A) /,'')[0])}</i>`}</div>`:''}
 <div class="t"><h3><a class="go" href="${safe(e.url)}">${esc(e.title)}</a></h3>${more?`<p class="ex">${more}</p>`:''}</div>
 <p class="ven">${esc(place(e))}</p>
 ${times(e)}</li>`};
 const same=e=>plain(e.title);
-// films in order of their first showing; one playing at several venues is listed once, with those venues together
-const rows=(L,pic)=>`<ul class="rows">${[...L.reduce((m,e)=>m.set(same(e),[...m.get(same(e))||[],e]),new Map).values()].map(g=>g.map((e,i)=>row(e,pic,i&&g[0])).join('')).join('')}</ul>`;
+// films in order of their first showing; the rows of one playing at several venues stay together
+const rows=(L,pic)=>`<ul class="rows">${[...L.reduce((m,e)=>m.set(same(e),[...m.get(same(e))||[],e]),new Map).values()].map(g=>g.map(e=>row(e,pic)).join('')).join('')}</ul>`;
 const day=d=>(d===today?'Today, ':d===tom?'Tomorrow, ':'')+f(d,{weekday:'short'})+' '+f(d,{month:'short',day:'numeric'});
 const table=(d,key)=>{const L=S.filter(e=>e.date===d),a=L.filter(e=>!e.new),b=L.filter(e=>e.new);
  return`<section class="day"><div class="head"><h2>${day(d)}</h2></div>
 ${a.length?rows(a,1):b.length?'':'<p>Nothing is listed for this day.</p>'}
-${b.length?`<details><summary>New releases (${new Set(b.map(same)).size})</summary>${rows(b,1)}</details>`:''}</section>`};
+${b.length?`<details><summary>New releases (${b.length})</summary>${rows(b,1)}</details>`:''}</section>`};
 const list=(L,pic)=>[...new Set(L.map(e=>e.date))].map(d=>`<h3 class="dt">${day(d)}</h3>${rows(L.filter(e=>e.date===d),pic)}`).join('');
 const film=e=>e.film||e.title,sortKey=t=>t.toLowerCase().replace(/^(the|a|an) /,''),plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f’']/g,'').toLowerCase();
 const atVenue=e=>!venue||e.theater===venue||(e.also||[]).includes(venue);
