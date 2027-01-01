@@ -28,7 +28,7 @@ NOW = dt.datetime.now(TZ)
 TODAY = NOW.date()
 KEY = os.environ.get("TMDB_KEY", "").strip()
 MONTHS = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
-SKIP = re.compile(r"rent the beacon|private (event|rental)|trivia$|moviecat|jam session|gift card|workshop", re.I)
+SKIP = re.compile(r"rent the beacon|private (event|rental)|trivia$|moviecat|jam session|gift card|workshop|tourney|tournament|karaoke|bingo", re.I)
 robots = {}
 
 
@@ -262,10 +262,13 @@ def quality_flea(old):
     return out
 
 
+FULL_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}), (20\d\d)")
+
+
 def clockout(old):
     links, names = {}, {}
     for u, t in re.findall(r'<a\s+title="([^"]*)"[^>]*?\shref="([^"]+)"', get("https://clockoutlounge.com/tm-attraction/tuesdays-with-kev/")):
-        d = re.search(r"([A-Z][a-z]+) (\d{1,2}), (20\d\d)", u)
+        d = FULL_DATE.search(u)
         if d and "/tm-event/" in t:
             date = dt.date(int(d[3]), MONTHS[d[1].lower()[:3]], int(d[2]))
             links[date], names[date] = t, re.sub(r" - (Mon|Tue|Wed|Thu|Fri|Sat|Sun) - .*$", "", html.unescape(u))
@@ -276,19 +279,25 @@ def clockout(old):
         y = re.search(r"\((\d{4})\)", n)
         if y:
             x["year"] = int(y[1])
-        n = re.sub(r"(?i)^(tuesdays with kev\s*[-–:]*|kev['’]s movie night!?\s*(feat\.?|[-–:])?)\s*|\s*\([^)]*\)\s*$", "", n).strip()
+        n = re.sub(r"(?i)^(tuesdays with kev\s*[-–:]*|kev['’]s (?:free )?movie night!?\s*(feat\.?|[-–:])?)\s*|\s*\([^)]*\)\s*$", "", n).strip()
         s = re.search(r"Show:\s*(\d\d?:\d\d [ap]m)", body)
         out.append((date, clock(s[1]) if s else None, title_case(n), url, x))
     for ev in re.split(r'(?=<div class="tw-name event-title">)', get("https://clockoutlounge.com/tm_genre/film-film/"))[1:]:
         n = text(ev[:ev.index("</div>")])
-        d = re.search(r"([A-Z][a-z]+) (\d{1,2}), (20\d\d)", text(ev[:3000]))
+        d = FULL_DATE.search(text(ev[:3000]))
         if not d:
             continue
         date = dt.date(int(d[3]), MONTHS[d[1].lower()[:3]], int(d[2]))
         add(date, n, text(ev[:3000]), links.get(date, "https://clockoutlounge.com/tm_genre/film-film/"))
     for date in links:
         if date >= TODAY and date not in {o[0] for o in out}:
-            add(date, names[date], text(get(links[date])), links[date])
+            if SKIP.search(names[date]):
+                continue
+            try:
+                body = text(get(links[date]))
+            except requests.RequestException:
+                body = ""               # list it without a time rather than lose the whole venue
+            add(date, names[date], body, links[date])
     return out
 
 
@@ -553,7 +562,7 @@ def write(d, path):
 def main():
     with open("showtimes.json", encoding="utf-8") as f:
         d = json.load(f)
-    failed = []
+    failed, report = [], {}
     for tid, read in VENUES.items():
         stored = [e for e in d["screenings"] if e["theater"] == tid]
         try:
@@ -562,6 +571,7 @@ def main():
             check({**d, "screenings": new})
         except Exception as err:
             failed.append(tid)
+            report[tid] = f"{type(err).__name__}: {str(err)[:200]}"
             print(f"{tid}: not updated, kept {len(stored)} stored. {type(err).__name__}: {str(err)[:300]}")
             traceback.print_exc(limit=3)
             continue
@@ -576,6 +586,9 @@ def main():
     d["updated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     check(d)
     write(d, "showtimes.json")
+    # What went wrong, if anything, for whoever fixes it: the logs on GitHub can only be read when signed in.
+    with open("scripts/refresh_last.json", "w", encoding="utf-8") as f:
+        json.dump({"run": d["updated"], "not_read": report}, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

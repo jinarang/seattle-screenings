@@ -44,7 +44,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add showtimes.json films.json
+          git add showtimes.json films.json scripts/refresh_last.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update listings $(TZ=America/Los_Angeles date +%F)"
