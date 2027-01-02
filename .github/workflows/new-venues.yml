@@ -1,0 +1,46 @@
+name: Monthly venue search
+
+# Searches the web for venues that are not on the site yet and opens an issue if it finds any. It never adds one itself.
+on:
+  schedule:
+    - cron: "41 9 3 * *"   # the 3rd of each month, 1:41 am in Seattle in winter
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/new_venues.py, .github/workflows/new-venues.yml]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: new-venues
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "requests<3" "playwright<2"
+      - name: Search
+        run: python scripts/new_venues.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Tell the owner, then remember what was reported
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f issue.md ] || exit 0
+          gh issue create --title "$(cat issue-title.txt)" --body-file issue.md
+          git add scripts/new_venues_seen.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Monthly venue search"
+          git pull --rebase origin main
+          git push origin HEAD:main
