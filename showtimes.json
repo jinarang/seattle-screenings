@@ -1,4 +1,4 @@
-{"updated":"2027-01-01T23:55:44Z","launched":"2026-12-28","theaters":{
+{"updated":"2027-01-02T06:25:26Z","launched":"2026-12-28","theaters":{
 "eg":{"name":"Egyptian","address":"Capitol Hill, 805 E Pine St","url":"https://www.wflmseattle.com/coming-soon","checked":"2027-01-01","note":"Reopened December 4, 2026, run by WFLM."},
 "be":{"name":"Beacon","address":"Columbia City, 4405 Rainier Ave S","url":"https://thebeacon.film/calendar","checked":"2027-01-01","note":""},
 "ce":{"name":"Central Cinema","address":"Central District, 1411 21st Ave","url":"https://central-cinema.com/calendar/","checked":"2027-01-01","note":"Dinner service at your seat."},
@@ -219,7 +219,7 @@
 {"date":"2027-01-12","theater":"si","title":"The Friend’s House Is Here","times":["16:45","19:30"],"url":"https://www.siff.net/cinema/in-theaters/the-friends-house-is-here-yr","added":"2026-12-28","year":2026,"new":true,"place":"SIFF Film Center"},
 {"date":"2027-01-12","theater":"ta","title":"All of a Sudden","times":["16:05"],"url":"https://filmcenter.tasveer.org/movie/all-of-a-sudden/","added":"2026-12-28","year":2026,"new":true},
 {"date":"2027-01-12","theater":"ta","title":"Artificial","times":["16:35","19:20"],"url":"https://filmcenter.tasveer.org/movie/artificial/","added":"2026-12-28","year":2026,"new":true},
-{"date":"2027-01-12","theater":"ta","title":"Tender Loving Care","times":["17:00","19:40"],"url":"https://filmcenter.tasveer.org/movie/tender-loving-care/","added":"2027-01-01","year":2026,"new":true},
+{"date":"2027-01-12","theater":"ta","title":"Tender Loving Care","times":["17:00"],"url":"https://filmcenter.tasveer.org/movie/tender-loving-care/","added":"2027-01-01","year":2026,"new":true},
 {"date":"2027-01-12","theater":"ta","title":"The Debut","times":["20:00"],"url":"https://filmcenter.tasveer.org/movie/the-debut/","added":"2026-12-28","year":2026,"new":true},
 {"date":"2027-01-13","theater":"be","title":"Little Murders","times":["16:30"],"url":"https://thebeacon.film/calendar/movie/little-murders","added":"2026-12-28","year":1971},
 {"date":"2027-01-13","theater":"ce","title":"Labyrinth","times":["16:00"],"url":"https://central-cinema.com/movie/labyrinth/","added":"2026-12-28","year":1986},
@@ -387,7 +387,7 @@
 {"date":"2027-02-16","theater":"gi","title":"Nekromantik and Nekromantik 2","times":["19:00"],"url":"https://grandillusioncinema.org/film/nekromantik-and-nekromantik-2-double-feature/","added":"2026-12-28","note":"Director Jörg Buttgereit in person"},
 {"date":"2027-02-17","theater":"gi","title":"Der Todesking","times":["19:00"],"url":"https://grandillusioncinema.org/film/der-todesking/","added":"2026-12-28","year":1990,"note":"Director Jörg Buttgereit in person"},
 {"date":"2027-02-17","theater":"gi","title":"Schramm","times":["21:30"],"url":"https://grandillusioncinema.org/film/schramm/","added":"2026-12-28","year":1993,"note":"Director Jörg Buttgereit in person"},
-{"date":"2027-02-23","theater":"co","title":"Daisies","times":["19:00"],"url":"https://clockoutlounge.com/tm-event/kevs-free-movie-night-feat-daisies-1966/","added":"2027-01-01","note":"Free, 21+","year":1966},
+{"date":"2027-02-23","theater":"co","title":"Daisies","times":["19:00"],"url":"https://clockoutlounge.com/tm-event/kevs-free-movie-night-feat-daisies-1966/","added":"2027-01-01","year":1966,"note":"Free, 21+"},
 {"date":"2027-02-27","theater":"si","title":"NT Live: Hay Fever","times":["14:00"],"url":"https://www.siff.net/programs-and-events/stage-to-screen/nt-live-hay-fever","added":"2026-12-29","place":"SIFF Film Center"},
 {"date":"2027-03-08","theater":"si","title":"SIFF Movie Club: Days of Heaven","times":["18:30"],"url":"https://www.siff.net/programs-and-events/siff-movie-club/days-of-heaven","added":"2026-12-29","film":"Days of Heaven","year":1978,"place":"SIFF Cinema Uptown"},
 {"date":"2027-03-21","theater":"si","title":"Monty Python and the Holy Grail (community screening)","times":["11:00"],"url":"https://www.siff.net/programs-and-events/community-screenings/monty-python-and-the-holy-grail","added":"2026-12-29","film":"Monty Python and the Holy Grail","year":1974,"place":"SIFF Cinema Downtown"},
